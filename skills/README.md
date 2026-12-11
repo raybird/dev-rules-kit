@@ -80,6 +80,11 @@ bash scripts/install.sh claude
 
 | 日期 | 異動 | 說明 |
 |------|------|------|
+| 2026-12-11 | 補記維護紀錄 | 補上 2026-09-29 至 2026-11-17 漏記的異動，更新「最後更新」 |
+| 2026-11-17 | `--check` 有差異時 exit 1 | `install.sh --check` 有技能與本 kit 不同時 exit 1（v5.0.0） |
+| 2026-11-17 | 新增 get.sh 與技能備份 | 不 clone 也可用 `scripts/get.sh` 安裝；同名技能不屬於任何一版 kit（依 `scripts/skill-hashes.txt`）時先備份到 `skill-backups/` 再覆蓋，`--dry-run` 列出要備份的技能，`--check` 唯讀列出各技能狀態（v5.0.0） |
+| 2026-11-03 | 更新 verify-artifact 說明 | `review` 內的 `scripts/verify-artifact.py` 改稱審查後提交的有效性檢查器（v4.9.0） |
+| 2026-09-29 | 更新初始化連結 | 「詳見」連結改指 README 的「快速開始」（v4.4.0） |
 | 2026-09-24 | 新增 project-worktrees | 建立與移除開發、審查用 git worktree；專案位置與認證方式由 `docs/agents/project.md` 提供 |
 | 2026-09-18 | 新增 Codex | 安裝器支援自動偵測 Codex，並安裝到 `~/.codex/skills/` |
 | 2026-09-11 | 移除 workflows 與 Windsurf | 本 kit 只提供 skills，並停止支援 Windsurf；說明舊 workflow 副本的處理 |
@@ -95,6 +100,6 @@ bash scripts/install.sh claude
 ---
 
 **建立日期**: 2026-05-08  
-**最後更新**: 2026-09-24
+**最後更新**: 2026-12-11
 **文件版本**: 2.2
 **適用範圍**: `skills/` 資料夾所有技能
