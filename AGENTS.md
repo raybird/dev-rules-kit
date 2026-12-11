@@ -56,6 +56,7 @@ python3 scripts/test-evidence.py
 | plugin／marketplace 散布 | `install.sh` 與 INSTALL.md | 標準收斂且主要平台原生支援，或出現維護者以外的採用者 |
 | 文件的 HTML 閱讀版 | 不做 | 逐題確認改在沒有選項預覽的宿主進行 |
 | 審查報告合併後移出主幹 | 報告留在主幹，理由見 [issue #20](docs/issues/issue-0020/README.md) | 下游實際出現一次舊報告留在工作樹而造成錯誤結論或搜尋干擾的案例 |
+| 審查通過後的文字修正延後或不修、issue 目錄外文件的去處 | 使用者逐案決定；目錄外文件的固定做法登記在 project.md，理由見 [issue #21](docs/issues/issue-0021/README.md) | 下游實際出現一次延後的修正沒做而造成錯誤結論或缺陷，或三個以上專案登記同一種審查後目錄外文件的做法 |
 | 平台操作、跨專案彙總 | 專案或個人的技能、懸置掃描 | 無 |
 
 ## 維護規範
