@@ -19,6 +19,7 @@ description: 要把分支 squash 合併成一個提交、或要一則彙整整�
 
 4. **提供合併方案（git merge --squash）**：
    - 依專案合併策略提供方案；允許本機 squash 時可用下列 `git merge --squash`。受保護或要求 PR 的目標分支，提供平台合併步驟。只提供命令，明確要求執行時才執行。
+   - 專案有 `docs/agents/`，且交付分支已有審查報告或核准 commit 時，在被審查分支本身 squash 屬於重寫歷史：先依 `docs/agents/review-evidence.md`「審查之後的提交」與 `docs/agents/acceptance.md`「規格修訂的查核」中核准 SHA 被改寫的規定，告知使用者影響。對目標分支執行的 `git merge --squash` 不改寫被審查分支，照常提供。
    - **三個步驟必須各自獨立成一個 code block**，block 內只放命令，讓使用者能逐步複製執行。
    - 所有動態 Shell 參數（基準分支、功能分支、subject、body）一律使用 POSIX shell 單引號包住，避免 `$()`、backtick、變數與雙引號被 Shell 展開。
    - 動態內容中的每個單引號 `'` 必須轉成 `'\''`：先結束單引號、以反斜線引用該字元，再重新開始單引號。例如 `feature/o'brien` 必須輸出成 `'feature/o'\''brien'`。
@@ -49,4 +50,4 @@ git commit -m 'feat(member): 實作會員登入流程' -m '- feat: 新增 OAuth 
 
    - Step 3 分別用 `-m` 傳入 subject、body 與 issue footer；動態訊息含多行時也可寫到暫存檔，以 `git commit -F` 使用。
 
-完成判準：已確認基準分支與工作區狀態；沒有差異時已告知使用者；有差異時訊息涵蓋淨 diff 的每個範疇、路徑都是 repo-relative，合併方案依專案合併策略提供，本機 squash 的三個步驟各在獨立的 code block，每個動態參數都已安全引用。使用者明確要求執行時，回報每步的實際結果與提交 SHA。
+完成判準：已確認基準分支與工作區狀態；沒有差異時已告知使用者；有差異時訊息涵蓋淨 diff 的每個範疇、路徑都是 repo-relative，合併方案依專案合併策略提供，本機 squash 的三個步驟各在獨立的 code block，每個動態參數都已安全引用。專案有 `docs/agents/` 且交付分支已有審查報告或核准 commit 時，已告知在被審查分支本身 squash 的影響。使用者明確要求執行時，回報每步的實際結果與提交 SHA。
