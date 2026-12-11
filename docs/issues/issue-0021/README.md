@@ -10,7 +10,7 @@
 
 ## 現況
 
-**現行 review**: review-6ba5999.md
+**現行 review**: review-25fd7c4.md
 
 ## 決策紀錄
 
@@ -63,6 +63,7 @@
 | 2026-12-12 | 使用者決定不修復，並在「刻意不管」表加一列（TBD-1、TBD-2） |
 | 2026-12-12 | 決策審查 review-6ba5999：PASS，附 SHOULD FIX 2 項、NICE TO HAVE 2 項 |
 | 2026-12-12 | 依 review-6ba5999 修正決策紀錄、調查結果與 evidence 的文字（TBD-3），決策不變 |
+| 2026-12-12 | 審查 review-25fd7c4（保存前一份報告的提交改寫過，改做完整審查）：PASS，附 NICE TO HAVE 1 項 |
 
 ---
 **建立日期**: 2026-12-12  
