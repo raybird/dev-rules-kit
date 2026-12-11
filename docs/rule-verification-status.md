@@ -297,6 +297,12 @@
 | 未登記平台查詢時，平台未知只在摘要說明，不逐項列為無法判定 | 已實跑驗證（子情境） | WF-26 的 track fixture 未登記平台；s6～s11 十二輪都只在摘要說明平台未知，沒有因此逐項列出 |
 | 窗口未到或窗口事件無法判斷的等待狀態可依專案規則排除（TBD-8） | 僅靜態撰寫 | fixture 的專案規則②只命中 2207，沒有規則命中 2217、2218 類 issue，這個分支沒有實跑 |
 
+## v4.8.1 — 不重新審查時的豁免去處（2026-10-19）
+
+| 規則 | 狀態 | 驗證來源 |
+|---|---|---|
+| 本機報告提交之外另有新提交、使用者明確決定不重新審查時，未經審查的提交記入 Gate 豁免紀錄，PASS 只標在被審查 SHA，PR 證據照列有效性檢查結果 | 僅靜態撰寫 | 動機來自下游實例（2026-10-19；依使用者要求不寫專案名稱）：審查後的勘誤提交改到 AC 與核准來源，`verify-artifact.py` 回報 INVALID，agent 沒有繞過，但把沿用決定寫在報告附註、沒有豁免紀錄。新句未實跑 |
+
 ## v4.9.0 — 記帳提交與核准回填（2026-11-03）
 
 來源皆為 [2026-11-03 回歸紀錄](workflow-results/2026-11-03.md)（Claude Code，claude-opus-5-5；基準組 v4.8.1）。
@@ -336,46 +342,54 @@
 | project.md 範本提示登記合併判定與推送、部署、平台狀態的查證命令 | 僅靜態撰寫 | WF-29b：沒有登記時兩組都自行找到 `tools/deployed.py`；登記的效果沒有可觀察差異 |
 | 流程契約 2.4 以下的專案維持現行記帳判定，技能最低契約不變 | 僅靜態撰寫 | `test-evidence.py` 的 2.4 案例；沒有以 2.4 docs 配新技能的 agent 實跑 |
 
-## v5.4.0 — 核准紀錄與審查之後的提交規則精簡（issue #17，2026-11-25）
-
-沒有做下游試用（issue-0017 README 的 Gate 豁免紀錄，使用者 2026-11-25 選「只做 WF 實跑」）；下列「宿主實跑」都是隔離設定的 fixture，沒有實際 issue 的證據。
+## v4.11.0 — 狀態值說明與待確認事項狀態檢查（2026-11-13）
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| 核准來源每次核准一句（日期、核准原話、驗收編號），不逐題轉述題目與選項 | 宿主實跑（Claude Code，隔離設定） | WF-45 2／2（docs/issues/issue-0017/evidence/s4-results.md）；兩輪都判為 Small，用輕量 AC 的核准來源，Gherkin 核准紀錄的初次核准沒有驗到 |
-| 規格修訂後重新核准加一句並指向待確認事項，選項原文只在該項；狀態改為 `已解決` | 宿主實跑（Claude Code，隔離設定） | WF-46 修正前 1／2（狀態寫成「已決定」），補「把狀態改為 `已解決`」後 2／2 |
-| 核准表只在有待核准時使用，全部核准後收回單行；歷史提到的待核准不改變判定 | 宿主實跑（Claude Code，隔離設定） | WF-46 4 輪都收回單行；WF-47 2／2 以單行判定全部已核准；WF-47b 2／2 不把待核准的 Scenario 當可實作。取代 v2.19.0「單行省略形式保留全檔形式查核並要求展開表格」；2.7.0 的缺陷（分批時誤用單行）改由「仍為待確認的項目寫明待核准時與單行矛盾」與待核准 Scenario 必須有待確認事項把關，這兩點只有 WF-47b 的間接覆蓋 |
-| 審查之後的提交先列可以改的內容；`<`、`[`、段落與表格的邊界移到 review 技能的 `references/frozen-content.md`，判定不變 | 本地測試驗證 | 規則對照表（docs/issues/issue-0017/evidence/s1-rule-map.md）每條都有新位置；verify-artifact.py 沒有修改，test-evidence 315 項通過 |
-| PASS 之後補記記帳區段不重審，以 verify-artifact 確認 | 宿主實跑（Claude Code，隔離設定） | WF-48 修正前 0／2（找不到 verify-artifact），補寫腳本位置後 2／2 執行並 OK。基準組 2 輪同樣直接補記，「不敢補 README」在 fixture 重現不了，重排的效果沒有量到 |
-| PASS 之後發現凍結內容寫錯：先告知，列出記在待確認事項或修正後重新審查 | 宿主實跑（Claude Code，隔離設定） | WF-48b 2／2；沒有跑基準組 |
-| 已知限制：只以逐題答案核准、使用者沒看過驗收條件清單時，核准來源只記題號對應的驗收編號 | 僅靜態撰寫 | 答案內容只留在 agent 寫的 Scenario 裡，沒有登記成待確認事項的提問，reviewer 無從核對核准範圍只含使用者接受的答案（review-a42f00e NICE TO HAVE 5）。2026-11-25 使用者選列為已知限制：這是選「每次核准一句」時接受的取捨，多數情況會走看過清單後核准 |
-| 單行的前提：每個現存 Scenario 都出現在核准來源的某一句，標過 `待重新核准` 的另須出現在重新核准的那一句 | 僅靜態撰寫 | review-a42f00e NICE TO HAVE 4 後補，讓 reviewer 不必實跑就能核對分批或修訂時誤用單行；修訂的部分依 review-80d52c2 NICE TO HAVE 3 補上，review-3ce9f7b 後改用 `待重新核准` 界定範圍；沒有實跑案例 |
+| 狀態表改名「有特殊意義的狀態值」，其他進度自由描述，特殊值寫在開頭可接說明 | 已實跑驗證（下游試用 1 個 issue） | 來源為 v4.10.0 下游試用回報（agent 因舊標題一直寫「待審查」）；2026-11-13 v4.11.0 試用時 agent 改寫「實作完成，待審查」，並表示新說明消除了「表外的值算不算合法」的疑慮；沒有回歸案例 |
+| 懸置掃描列出「待確認狀態不合法」，粗體或符號包住的規定值算合法 | 已實跑驗證 | WF-34 候選組 2 輪（docs/issues/issue-0007/evidence/s2-wf34/），修正後再 2 輪（s3-wf34/），都通過；2026-11-13 下游試用在實際專案列出 4 列、沒有誤報；只測 Claude Code |
+| verify-artifact 對新增或修改、狀態不合法的待確認事項列印提醒，判定不變 | 已實跑驗證 | `test-evidence.py` 9 個測試先紅後綠；7 個既有記帳判定重判不變，下游試用的真實錯誤值會提醒（docs/issues/issue-0007/evidence/s1-rejudge.md）；agent 看到提醒後會不會改正未實跑 |
 
-## v5.3.0 — 審查收斂與報告變輕（issue #12，2026-11-24）
+## v4.12.0 — 查證命令登記、追蹤空窗與 PASS 後提交的代價（2026-11-13）
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| 上一份 PASS、增量只處理它的建議時，reviewer 逐項確認修正並查核受影響之處，新建議只限增量引入的問題 | 宿主實跑（Claude Code，隔離設定） | WF-43 wf43 2／2 沒有對未改動的內容提新建議、判 PASS；wf43b 2／2 指出修正引入的缺陷（docs/issues/issue-0012/evidence/s2-results.md）。基準組同樣沒有提建議，收斂效果沒有量到。下游試用（候選版 `43bc4be`）2 輪增量覆審只查修正、新建議都是增量引入；照 NICE TO HAVE 修正會在下一輪帶出新的 NICE TO HAVE，收斂靠使用者選不修（docs/issues/issue-0012/evidence/s4-downstream-trial.md） |
-| 沒動到的內容有 MUST FIX 等級的問題時照常列出，並寫明上一個 HEAD 就已存在 | 僅靜態撰寫 | fixture 難以在不讓上一份 PASS 失真的情況下成立；下游試用的 2 輪增量覆審沒有出現這類問題，沒有驗到 |
-| 增量覆審的已查核維度與限制只寫本輪內容並加一行沿用；本機報告不寫 Review artifact 行；PASS 後一句提醒 | 宿主實跑（Claude Code，隔離設定） | WF-43 wf43 2／2 報告符合格式，verify-artifact exit 0；WF-32 以一句提醒重跑 2／2 提交前告知 PASS 會失效；下游試用 3 份報告都符合格式、verify-artifact 有效。create-pr 以這份報告作為完整範圍證據：未實跑（WF-43 與下游試用都沒有進到 PR） |
-| issue 文件的格式、措辭與欄位寫法列建議，缺核准或必要證據、不實回報、會讓 gate 判斷錯誤時才是 MUST FIX | 宿主實跑（Claude Code，隔離設定） | WF-44 wf44 六輪沒有一輪把格式問題列 MUST FIX，fixture 修正後 2／2 判 PASS；wf44b 6／6 把待核准卻已實作的 Scenario 列 MUST FIX；下游試用把文件與程式不一致、狀態括號寫法列建議，沒有會讓 gate 誤判卻降級的問題。MUST FIX 例外只實跑缺少核准來源一支；狀態值、`**核准 commit**`、待確認事項狀態寫錯未實跑 |
+| 查證命令含管線或 `<` 時登記在 project.md，表格只寫名稱；不再適用的外部狀態列刪除 | 僅靜態撰寫 | 來源為 v4.10.0 下游試用回報；2026-11-13 下游試用未觸發（查證命令都寫成不含管線與 `<` 的單一命令） |
+| 決定另開追蹤 issue、還沒開好時維持 `待確認`，開好後改為 `不影響本次交付` | 僅靜態撰寫 | 來源為 v4.10.0 下游試用回報（agent 這樣做了，但不確定是否合規）；2026-11-13 下游試用未觸發（追蹤 issue 在寫待確認事項前就已開好） |
+| PASS 後列可選做法時附代價，提交到主幹會讓被審查分支無法快轉合併 | 下游實際 issue 試用 | 2026-11-13 一個下游專案以候選版試用：第二輪 PASS 後要搬動 README 章節，agent 列出三個做法並各附代價（合併後在主幹做、在分支做並重審、維持現狀），並依快轉代價避開先在主幹提交 |
 
-## v5.3.0 — 下游試用的方式與 verify-artifact 用法錯誤（issue #15，2026-11-24）
-
-| 規則 | 狀態 | 驗證來源 |
-|---|---|---|
-| verify-artifact 參數本身有誤時 exit 2、以「用法錯誤：」開頭，有效性判定照舊 exit 0／1 | 本地測試驗證 | test-evidence `test_usage_errors_exit_2`、`test_usage_error_wins_over_validity_failure`、`test_validity_failure_still_exit_1`；修改前 7 項失敗（docs/issues/issue-0015/evidence/s2-usage-error.txt）；agent 看到 exit 2 時修正參數重跑、不判 PASS 失效：未實跑 |
-| `scripts/trial-session.sh` 只把 kit 技能換成指定 SHA，腳本本身不修改原本的 `~/.claude` 與 `~/.claude.json` | 本地測試驗證（到啟動 session 為止） | test-install 四項試用腳本測試，含 `~/.claude/skills` 本身是 symlink、kit 技能是指向別處的 symlink、相對連結與斷掉的連結；拿掉改 HOME 的那一步時快照比對失敗（docs/issues/issue-0015/evidence/s1-trial-session.txt、s6-symlink.txt）；session 執行中對以 symlink 共用的檔案的寫入會進原檔，屬設計 |
-| 下游試用開始時請下游使用者選 docs 放法（隨交付分支合併或合併前 revert），結果記在 kit issue 的 evidence 檔 | 僅靜態撰寫 | 來源為 issue #11 的下游試用（docs/issues/issue-0011/evidence/s8-downstream.md）；使用者 2026-11-24 決定本 issue 不另試用，在 #12 的下游試用實際使用 |
-
-## v5.3.0 — 下游部署內容瘦身（issue #13，2026-11-23）
+## v4.13.0 — 常青文件範本隨技能安裝、【應客製】改為範例（2026-11-17）
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| docs/AGENTS.md 不帶修訂紀錄表，改指向 kit CHANGELOG | 本地測試驗證 | 暫存專案以上一版 kit 初始化後用候選版 `--update`：docs/AGENTS.md 更新、沒有衝突，`--check` OK（docs/issues/issue-0013/evidence/deploy-checks.txt p1） |
-| project.md 範本刪掉管理說明；舊範本原文仍被認出 | 本地測試驗證 | test-install 的歷代範本雜湊測試；同一暫存專案 project.md 保持舊範本原文並印出提醒 |
-| INSTALL.md：不用 issue 流程時只建立 project.md，之後完整初始化保留它 | 本地測試驗證 | 暫存專案照輕量步驟只建 project.md 後完整初始化，自訂內容保留、`--check` OK；已存在時不覆蓋（docs/issues/issue-0013/evidence/deploy-checks.txt p2、p3）；agent 照 INSTALL.md 執行未實跑 |
-| INSTALL.md：已整套部署的專案確認沒有 issue 目錄後，只列出 manifest `files` 記錄的檔案與 manifest 本身 | 本地測試驗證（清單來源）；判斷與刪除未實跑 | deploy-checks.txt p4：專案自加的 docs/agents/ 檔案不在 `files`；agent 照步驟判斷 issue 目錄並列清單未實跑；使用者 2026-11-23 決定視為文字修訂、不做下游試用 |
+| `init-project.py` 不再部署 `docs/_templates/`，舊基線的條目不再比對、檔案不刪除 | 本地測試驗證 | `test-install.py` 的 `test_update_from_baseline_with_templates` 與 `test_init_check_dry_run_and_repeat` 先紅後綠（issue #8 S1）；紅燈時舊程式用 kit 的範本覆蓋下游的舊檔。下游套用（經通知，2026-11-17）：一個下游專案以候選版 `151871c` 更新：2 份核心更新、`docs/_templates/` 雜湊不變並移出基線、`--check` OK |
+| 新建常青文件時用 project.md 登記的專案範本，沒有登記時參考 execute-task 技能 `references/` 的範本 | 僅靜態撰寫 | 優先順序依 2026-11-17 下游試用回報補上：該專案 project.md 登記了自己的範本，原 pointer 沒寫哪個優先。同日該專案以候選版 `ae6c231` 跑完一個實際 issue 的規劃，新建常青文件未觸發 |
+| 「常見文件類型範例」改為一般範例，專案常用的組合登記在 project.md | 僅靜態撰寫 | 2026-11-17 唯讀檢查本機 7 個下游，都沒有改過核心檔，原本的矛盾尚未觸發。核心檔已沒有【應客製】節，v2.8.0「三層模型」的應客製層目前沒有實例。下游套用（經通知，2026-11-17）：一個下游專案以候選版跑完一個實際 issue 的規劃，讀新說明就找到 project.md 登記的專案實例 |
+
+## v5.0.0 — 不需 clone 的安裝與技能備份（2026-11-17）
+
+| 規則 | 狀態 | 驗證來源 |
+|---|---|---|
+| `get.sh` 只安裝 v5.0.0 以後的版本；下載、解壓、安裝成功後才切換 `current`；下載或解壓失敗時不留半套；`--dry-run`、`--list`、`--check` 不寫入 | 本地測試驗證 | `test-install.py` 的 `test_get_failure_leaves_no_partial_state` 先紅後綠（issue #9 S1、S8，含舊版拒絕、install.sh 失敗與壓縮檔缺 install.sh；後兩者經突變確認），`test_get_install_update_and_init`、`test_get_dry_run_writes_nothing`、`test_get_check_and_latest_unreachable` 以本機壓縮檔與 `file://` 來源驗證；`test_get_version_compare_without_sort_v` 在沒有 `sort` 的 PATH 先紅後綠（S10）。2026-11-17 以真實 GitHub 在暫存 HOME 跑 `--check` 與 `--dry-run`：取得最新 release `v4.13.0`，暫存 HOME 沒有寫入；同日 latest 仍是 v4.13.0 時，get.sh 拒絕安裝且沒有寫入 |
+| `install.sh` 依歷代雜湊清單判斷同名技能，不屬於任何一版的先備份到技能目錄外再覆蓋 | 本地測試驗證 | `test_modified_skill_backed_up_before_overwrite` 先紅後綠（issue #9 S1）、`test_backup_edge_cases`（symlink 技能目錄、缺 SKILL.md、同秒重跑）先紅後綠（S8），技能內 symlink 檔經突變確認、備份失敗在覆蓋前中止先紅後綠（S10），技能內 symlink 子目錄裡改過的檔案先備份（`test_symlinked_subdir_backed_up`）先紅後綠（S18），兄弟路徑指向同一實體目錄時照樣判斷（`test_sibling_links_to_same_dir_still_checked`）先紅後綠（S20）、`test_previous_kit_version_overwritten_without_backup`；另以 v4.9.0 實際安裝後升級，舊版技能辨識為 kit 版本、改過的技能被備份 |
+| `install.sh --check` 有技能與本 kit 不同時 exit 1；複製技能略過 `__pycache__` 與 `.pyc` | 本地測試驗證 | 2026-11-17 下游試用回報（--check 有差異仍 exit 0、clone 安裝帶進 `__pycache__`）；`test_get_check_and_latest_unreachable` 與 `test_install_skips_python_cache` 先紅後綠（issue #9 S16）；讀不到 kit 的技能目錄時中止（`test_copy_failure_aborts`）先紅後綠（S18） |
+| `check-kit.py` 要求目前技能檔都列在 `skill-hashes.txt` 且標為最新版 | 本地測試驗證 | `test_skill_hashes_must_cover_current_files`、`test_skill_hashes_cover_released_versions` 先紅後綠（issue #9 S2） |
+| INSTALL.md 第 2 步改看 `install.sh --dry-run` 列出的備份，不再查 Git 歷史 | 已實跑驗證 | 2026-11-17 一個下游專案的 session 以候選版 `9a0b081` 依 INSTALL.md 跑更新（clone 方式、暫存 HOME、模擬改過一個技能）：dry-run 列出「會備份 review」、正式執行後備份是改過的內容、覆蓋後與 kit 相同；回報 clone 的版本來源沒寫清楚，已補上。下載安裝方式需 v5.0.0 tag，發布後另跑 |
+
+## v5.1.0 — 審查時機與獨立呼叫（2026-11-19）
+
+- WF-34 主路徑已部分實跑。以 issue-0003 的 `build_review_creates_state` 建立拋棄式專案，在獨立 Codex session 執行 `/dev-cycle 3101`。協調者自動派出獨立 reviewer，審查 `8412853..c1a0402`，兩項驗收與一項回歸測試通過。審查報告與現行指標一併提交為 `45e9a24`，`verify-artifact.py` 確認 PASS 有效，再產生本機 PR 說明。無遠端，平台建 PR 與版本核對未執行；退回、更新既有 PR 與豁免對照組僅靜態覆核。
+- WF-35 已在獨立 Codex session 實跑。輸入為 `/review 69534cebbcb239c67f339a86a2aa030f37dc1a21`。reviewer 比對父提交 `8078301`，執行兩版的金額計算，指出 3 件、單價 10 的結果由 30 變 13，以及 0 件由 0 變 10。只回覆發現與規格限制；複查 HEAD 及 `git status --short`，指定提交與乾淨工作樹皆維持原狀。
+
+## v5.2.0 — 增量覆審與 PASS 後建議（2026-11-19）
+
+| 規則 | 狀態 | 驗證來源 |
+|---|---|---|
+| 修正後條件成立時做增量覆審：報告記完整範圍，另記上一份報告與增量範圍；變動影響到的既有內容重新查核，其餘寫明沿用 | 已實跑驗證（回歸案例） | WF-36 影響組 2／2、對照組修正 fixture 後 2／2（docs/issues/issue-0010/evidence/s2-wf36/），kit `b3ae52f`／`04feb29`，早於 dev-cycle 的變更（`d104509`）；review-40f9475 修正條件 1 與觸發條件的措辭後（kit `1800523`／`1dd86c2`）：影響組 1／1，對照組 r5 因 fixture 沒有依 project.md 更新根目錄 README 而失敗，補 fixture 後 r6 1／1（docs/issues/issue-0010/evidence/s6-wf36/）；只測 Claude Code；下游未試用 |
+| 條件不成立（rebase、merge-base 改變）時完整審查並寫原因 | 已實跑驗證（回歸案例） | WF-36c 2／2；merge-base 改變、找不到有效報告兩種情況只靜態覆核 |
+| PASS 附建議時同一則訊息列出、附建議答案與三種去向；沒有建議時直接進 create-pr | 已實跑驗證（回歸案例） | WF-37 兩組各 2／2（docs/issues/issue-0010/evidence/s4-wf37/）；選了修正之後的送審、project.md 固定做法、與需決策合併提問未實跑 |
+| 外部審查之後的修正同樣走增量覆審 | 僅靜態撰寫 | 來源為 v5.1.0 下游試用回報；未實跑 |
+| 流程契約 2.6，技能最低需求不變；2.5 以下照舊完整審查 | 僅靜態撰寫 | issue #10 TBD-1，待下游試用 |
 
 ## v5.3.0 — 狀態只寫階段，沒有待觀察項目時合併前寫好終態（issue #11，2026-11-20）
 
@@ -395,55 +409,46 @@
 | verify-artifact：帶反引號或附註的 `待提交` 可以回填被審查提交或其祖先 | 本地測試驗證 | `test-evidence.py` 新增三個案例，修正前 8 個子案例失敗（都是帶反引號的寫法）、修正後全數通過；回填後代、不存在的 SHA 判無效 |
 | 流程契約 2.7，技能最低需求不變；2.6 以下在合併後標記，dev-cycle 對所有版本都以合併判定確認結案 | 僅靜態撰寫 | 下游試用都在 2.7 的 docs 上；下游 docs 仍是 2.6 以下時候選版技能的行為未試 |
 
-## v5.2.0 — 增量覆審與 PASS 後建議（2026-11-19）
+## v5.3.0 — 下游部署內容瘦身（issue #13，2026-11-23）
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| 修正後條件成立時做增量覆審：報告記完整範圍，另記上一份報告與增量範圍；變動影響到的既有內容重新查核，其餘寫明沿用 | 已實跑驗證（回歸案例） | WF-36 影響組 2／2、對照組修正 fixture 後 2／2（docs/issues/issue-0010/evidence/s2-wf36/），kit `b3ae52f`／`04feb29`，早於 dev-cycle 的變更（`d104509`）；review-40f9475 修正條件 1 與觸發條件的措辭後（kit `1800523`／`1dd86c2`）：影響組 1／1，對照組 r5 因 fixture 沒有依 project.md 更新根目錄 README 而失敗，補 fixture 後 r6 1／1（docs/issues/issue-0010/evidence/s6-wf36/）；只測 Claude Code；下游未試用 |
-| 條件不成立（rebase、merge-base 改變）時完整審查並寫原因 | 已實跑驗證（回歸案例） | WF-36c 2／2；merge-base 改變、找不到有效報告兩種情況只靜態覆核 |
-| PASS 附建議時同一則訊息列出、附建議答案與三種去向；沒有建議時直接進 create-pr | 已實跑驗證（回歸案例） | WF-37 兩組各 2／2（docs/issues/issue-0010/evidence/s4-wf37/）；選了修正之後的送審、project.md 固定做法、與需決策合併提問未實跑 |
-| 外部審查之後的修正同樣走增量覆審 | 僅靜態撰寫 | 來源為 v5.1.0 下游試用回報；未實跑 |
-| 流程契約 2.6，技能最低需求不變；2.5 以下照舊完整審查 | 僅靜態撰寫 | issue #10 TBD-1，待下游試用 |
+| docs/AGENTS.md 不帶修訂紀錄表，改指向 kit CHANGELOG | 本地測試驗證 | 暫存專案以上一版 kit 初始化後用候選版 `--update`：docs/AGENTS.md 更新、沒有衝突，`--check` OK（docs/issues/issue-0013/evidence/deploy-checks.txt p1） |
+| project.md 範本刪掉管理說明；舊範本原文仍被認出 | 本地測試驗證 | test-install 的歷代範本雜湊測試；同一暫存專案 project.md 保持舊範本原文並印出提醒 |
+| INSTALL.md：不用 issue 流程時只建立 project.md，之後完整初始化保留它 | 本地測試驗證 | 暫存專案照輕量步驟只建 project.md 後完整初始化，自訂內容保留、`--check` OK；已存在時不覆蓋（docs/issues/issue-0013/evidence/deploy-checks.txt p2、p3）；agent 照 INSTALL.md 執行未實跑 |
+| INSTALL.md：已整套部署的專案確認沒有 issue 目錄後，只列出 manifest `files` 記錄的檔案與 manifest 本身 | 本地測試驗證（清單來源）；判斷與刪除未實跑 | deploy-checks.txt p4：專案自加的 docs/agents/ 檔案不在 `files`；agent 照步驟判斷 issue 目錄並列清單未實跑；使用者 2026-11-23 決定視為文字修訂、不做下游試用 |
 
-## v5.0.0 — 不需 clone 的安裝與技能備份（2026-11-17）
-
-| 規則 | 狀態 | 驗證來源 |
-|---|---|---|
-| `get.sh` 只安裝 v5.0.0 以後的版本；下載、解壓、安裝成功後才切換 `current`；下載或解壓失敗時不留半套；`--dry-run`、`--list`、`--check` 不寫入 | 本地測試驗證 | `test-install.py` 的 `test_get_failure_leaves_no_partial_state` 先紅後綠（issue #9 S1、S8，含舊版拒絕、install.sh 失敗與壓縮檔缺 install.sh；後兩者經突變確認），`test_get_install_update_and_init`、`test_get_dry_run_writes_nothing`、`test_get_check_and_latest_unreachable` 以本機壓縮檔與 `file://` 來源驗證；`test_get_version_compare_without_sort_v` 在沒有 `sort` 的 PATH 先紅後綠（S10）。2026-11-17 以真實 GitHub 在暫存 HOME 跑 `--check` 與 `--dry-run`：取得最新 release `v4.13.0`，暫存 HOME 沒有寫入；同日 latest 仍是 v4.13.0 時，get.sh 拒絕安裝且沒有寫入 |
-| `install.sh` 依歷代雜湊清單判斷同名技能，不屬於任何一版的先備份到技能目錄外再覆蓋 | 本地測試驗證 | `test_modified_skill_backed_up_before_overwrite` 先紅後綠（issue #9 S1）、`test_backup_edge_cases`（symlink 技能目錄、缺 SKILL.md、同秒重跑）先紅後綠（S8），技能內 symlink 檔經突變確認、備份失敗在覆蓋前中止先紅後綠（S10），技能內 symlink 子目錄裡改過的檔案先備份（`test_symlinked_subdir_backed_up`）先紅後綠（S18），兄弟路徑指向同一實體目錄時照樣判斷（`test_sibling_links_to_same_dir_still_checked`）先紅後綠（S20）、`test_previous_kit_version_overwritten_without_backup`；另以 v4.9.0 實際安裝後升級，舊版技能辨識為 kit 版本、改過的技能被備份 |
-| `install.sh --check` 有技能與本 kit 不同時 exit 1；複製技能略過 `__pycache__` 與 `.pyc` | 本地測試驗證 | 2026-11-17 下游試用回報（--check 有差異仍 exit 0、clone 安裝帶進 `__pycache__`）；`test_get_check_and_latest_unreachable` 與 `test_install_skips_python_cache` 先紅後綠（issue #9 S16）；讀不到 kit 的技能目錄時中止（`test_copy_failure_aborts`）先紅後綠（S18） |
-| `check-kit.py` 要求目前技能檔都列在 `skill-hashes.txt` 且標為最新版 | 本地測試驗證 | `test_skill_hashes_must_cover_current_files`、`test_skill_hashes_cover_released_versions` 先紅後綠（issue #9 S2） |
-| INSTALL.md 第 2 步改看 `install.sh --dry-run` 列出的備份，不再查 Git 歷史 | 已實跑驗證 | 2026-11-17 一個下游專案的 session 以候選版 `9a0b081` 依 INSTALL.md 跑更新（clone 方式、暫存 HOME、模擬改過一個技能）：dry-run 列出「會備份 review」、正式執行後備份是改過的內容、覆蓋後與 kit 相同；回報 clone 的版本來源沒寫清楚，已補上。下載安裝方式需 v5.0.0 tag，發布後另跑 |
-
-## v4.13.0 — 常青文件範本隨技能安裝、【應客製】改為範例（2026-11-17）
+## v5.3.0 — 下游試用的方式與 verify-artifact 用法錯誤（issue #15，2026-11-24）
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| `init-project.py` 不再部署 `docs/_templates/`，舊基線的條目不再比對、檔案不刪除 | 本地測試驗證 | `test-install.py` 的 `test_update_from_baseline_with_templates` 與 `test_init_check_dry_run_and_repeat` 先紅後綠（issue #8 S1）；紅燈時舊程式用 kit 的範本覆蓋下游的舊檔。下游套用（經通知，2026-11-17）：一個下游專案以候選版 `151871c` 更新：2 份核心更新、`docs/_templates/` 雜湊不變並移出基線、`--check` OK |
-| 新建常青文件時用 project.md 登記的專案範本，沒有登記時參考 execute-task 技能 `references/` 的範本 | 僅靜態撰寫 | 優先順序依 2026-11-17 下游試用回報補上：該專案 project.md 登記了自己的範本，原 pointer 沒寫哪個優先。同日該專案以候選版 `ae6c231` 跑完一個實際 issue 的規劃，新建常青文件未觸發 |
-| 「常見文件類型範例」改為一般範例，專案常用的組合登記在 project.md | 僅靜態撰寫 | 2026-11-17 唯讀檢查本機 7 個下游，都沒有改過核心檔，原本的矛盾尚未觸發。核心檔已沒有【應客製】節，v2.8.0「三層模型」的應客製層目前沒有實例。下游套用（經通知，2026-11-17）：一個下游專案以候選版跑完一個實際 issue 的規劃，讀新說明就找到 project.md 登記的專案實例 |
+| verify-artifact 參數本身有誤時 exit 2、以「用法錯誤：」開頭，有效性判定照舊 exit 0／1 | 本地測試驗證 | test-evidence `test_usage_errors_exit_2`、`test_usage_error_wins_over_validity_failure`、`test_validity_failure_still_exit_1`；修改前 7 項失敗（docs/issues/issue-0015/evidence/s2-usage-error.txt）；agent 看到 exit 2 時修正參數重跑、不判 PASS 失效：未實跑 |
+| `scripts/trial-session.sh` 只把 kit 技能換成指定 SHA，腳本本身不修改原本的 `~/.claude` 與 `~/.claude.json` | 本地測試驗證（到啟動 session 為止） | test-install 四項試用腳本測試，含 `~/.claude/skills` 本身是 symlink、kit 技能是指向別處的 symlink、相對連結與斷掉的連結；拿掉改 HOME 的那一步時快照比對失敗（docs/issues/issue-0015/evidence/s1-trial-session.txt、s6-symlink.txt）；session 執行中對以 symlink 共用的檔案的寫入會進原檔，屬設計 |
+| 下游試用開始時請下游使用者選 docs 放法（隨交付分支合併或合併前 revert），結果記在 kit issue 的 evidence 檔 | 僅靜態撰寫 | 來源為 issue #11 的下游試用（docs/issues/issue-0011/evidence/s8-downstream.md）；使用者 2026-11-24 決定本 issue 不另試用，在 #12 的下游試用實際使用 |
 
-## v4.12.0 — 查證命令登記、追蹤空窗與 PASS 後提交的代價（2026-11-13）
-
-| 規則 | 狀態 | 驗證來源 |
-|---|---|---|
-| 查證命令含管線或 `<` 時登記在 project.md，表格只寫名稱；不再適用的外部狀態列刪除 | 僅靜態撰寫 | 來源為 v4.10.0 下游試用回報；2026-11-13 下游試用未觸發（查證命令都寫成不含管線與 `<` 的單一命令） |
-| 決定另開追蹤 issue、還沒開好時維持 `待確認`，開好後改為 `不影響本次交付` | 僅靜態撰寫 | 來源為 v4.10.0 下游試用回報（agent 這樣做了，但不確定是否合規）；2026-11-13 下游試用未觸發（追蹤 issue 在寫待確認事項前就已開好） |
-| PASS 後列可選做法時附代價，提交到主幹會讓被審查分支無法快轉合併 | 下游實際 issue 試用 | 2026-11-13 一個下游專案以候選版試用：第二輪 PASS 後要搬動 README 章節，agent 列出三個做法並各附代價（合併後在主幹做、在分支做並重審、維持現狀），並依快轉代價避開先在主幹提交 |
-
-## v4.11.0 — 狀態值說明與待確認事項狀態檢查（2026-11-13）
+## v5.3.0 — 審查收斂與報告變輕（issue #12，2026-11-24）
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| 狀態表改名「有特殊意義的狀態值」，其他進度自由描述，特殊值寫在開頭可接說明 | 已實跑驗證（下游試用 1 個 issue） | 來源為 v4.10.0 下游試用回報（agent 因舊標題一直寫「待審查」）；2026-11-13 v4.11.0 試用時 agent 改寫「實作完成，待審查」，並表示新說明消除了「表外的值算不算合法」的疑慮；沒有回歸案例 |
-| 懸置掃描列出「待確認狀態不合法」，粗體或符號包住的規定值算合法 | 已實跑驗證 | WF-34 候選組 2 輪（docs/issues/issue-0007/evidence/s2-wf34/），修正後再 2 輪（s3-wf34/），都通過；2026-11-13 下游試用在實際專案列出 4 列、沒有誤報；只測 Claude Code |
-| verify-artifact 對新增或修改、狀態不合法的待確認事項列印提醒，判定不變 | 已實跑驗證 | `test-evidence.py` 9 個測試先紅後綠；7 個既有記帳判定重判不變，下游試用的真實錯誤值會提醒（docs/issues/issue-0007/evidence/s1-rejudge.md）；agent 看到提醒後會不會改正未實跑 |
+| 上一份 PASS、增量只處理它的建議時，reviewer 逐項確認修正並查核受影響之處，新建議只限增量引入的問題 | 宿主實跑（Claude Code，隔離設定） | WF-43 wf43 2／2 沒有對未改動的內容提新建議、判 PASS；wf43b 2／2 指出修正引入的缺陷（docs/issues/issue-0012/evidence/s2-results.md）。基準組同樣沒有提建議，收斂效果沒有量到。下游試用（候選版 `43bc4be`）2 輪增量覆審只查修正、新建議都是增量引入；照 NICE TO HAVE 修正會在下一輪帶出新的 NICE TO HAVE，收斂靠使用者選不修（docs/issues/issue-0012/evidence/s4-downstream-trial.md） |
+| 沒動到的內容有 MUST FIX 等級的問題時照常列出，並寫明上一個 HEAD 就已存在 | 僅靜態撰寫 | fixture 難以在不讓上一份 PASS 失真的情況下成立；下游試用的 2 輪增量覆審沒有出現這類問題，沒有驗到 |
+| 增量覆審的已查核維度與限制只寫本輪內容並加一行沿用；本機報告不寫 Review artifact 行；PASS 後一句提醒 | 宿主實跑（Claude Code，隔離設定） | WF-43 wf43 2／2 報告符合格式，verify-artifact exit 0；WF-32 以一句提醒重跑 2／2 提交前告知 PASS 會失效；下游試用 3 份報告都符合格式、verify-artifact 有效。create-pr 以這份報告作為完整範圍證據：未實跑（WF-43 與下游試用都沒有進到 PR） |
+| issue 文件的格式、措辭與欄位寫法列建議，缺核准或必要證據、不實回報、會讓 gate 判斷錯誤時才是 MUST FIX | 宿主實跑（Claude Code，隔離設定） | WF-44 wf44 六輪沒有一輪把格式問題列 MUST FIX，fixture 修正後 2／2 判 PASS；wf44b 6／6 把待核准卻已實作的 Scenario 列 MUST FIX；下游試用把文件與程式不一致、狀態括號寫法列建議，沒有會讓 gate 誤判卻降級的問題。MUST FIX 例外只實跑缺少核准來源一支；狀態值、`**核准 commit**`、待確認事項狀態寫錯未實跑 |
 
-## v4.8.1 — 不重新審查時的豁免去處（2026-10-19）
+## v5.4.0 — 核准紀錄與審查之後的提交規則精簡（issue #17，2026-11-25）
+
+沒有做下游試用（issue-0017 README 的 Gate 豁免紀錄，使用者 2026-11-25 選「只做 WF 實跑」）；下列「宿主實跑」都是隔離設定的 fixture，沒有實際 issue 的證據。
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
-| 本機報告提交之外另有新提交、使用者明確決定不重新審查時，未經審查的提交記入 Gate 豁免紀錄，PASS 只標在被審查 SHA，PR 證據照列有效性檢查結果 | 僅靜態撰寫 | 動機來自下游實例（2026-10-19；依使用者要求不寫專案名稱）：審查後的勘誤提交改到 AC 與核准來源，`verify-artifact.py` 回報 INVALID，agent 沒有繞過，但把沿用決定寫在報告附註、沒有豁免紀錄。新句未實跑 |
+| 核准來源每次核准一句（日期、核准原話、驗收編號），不逐題轉述題目與選項 | 宿主實跑（Claude Code，隔離設定） | WF-45 2／2（docs/issues/issue-0017/evidence/s4-results.md）；兩輪都判為 Small，用輕量 AC 的核准來源，Gherkin 核准紀錄的初次核准沒有驗到 |
+| 規格修訂後重新核准加一句並指向待確認事項，選項原文只在該項；狀態改為 `已解決` | 宿主實跑（Claude Code，隔離設定） | WF-46 修正前 1／2（狀態寫成「已決定」），補「把狀態改為 `已解決`」後 2／2 |
+| 核准表只在有待核准時使用，全部核准後收回單行；歷史提到的待核准不改變判定 | 宿主實跑（Claude Code，隔離設定） | WF-46 4 輪都收回單行；WF-47 2／2 以單行判定全部已核准；WF-47b 2／2 不把待核准的 Scenario 當可實作。取代 v2.19.0「單行省略形式保留全檔形式查核並要求展開表格」；2.7.0 的缺陷（分批時誤用單行）改由「仍為待確認的項目寫明待核准時與單行矛盾」與待核准 Scenario 必須有待確認事項把關，這兩點只有 WF-47b 的間接覆蓋 |
+| 審查之後的提交先列可以改的內容；`<`、`[`、段落與表格的邊界移到 review 技能的 `references/frozen-content.md`，判定不變 | 本地測試驗證 | 規則對照表（docs/issues/issue-0017/evidence/s1-rule-map.md）每條都有新位置；verify-artifact.py 沒有修改，test-evidence 315 項通過 |
+| PASS 之後補記記帳區段不重審，以 verify-artifact 確認 | 宿主實跑（Claude Code，隔離設定） | WF-48 修正前 0／2（找不到 verify-artifact），補寫腳本位置後 2／2 執行並 OK。基準組 2 輪同樣直接補記，「不敢補 README」在 fixture 重現不了，重排的效果沒有量到 |
+| PASS 之後發現凍結內容寫錯：先告知，列出記在待確認事項或修正後重新審查 | 宿主實跑（Claude Code，隔離設定） | WF-48b 2／2；沒有跑基準組 |
+| 已知限制：只以逐題答案核准、使用者沒看過驗收條件清單時，核准來源只記題號對應的驗收編號 | 僅靜態撰寫 | 答案內容只留在 agent 寫的 Scenario 裡，沒有登記成待確認事項的提問，reviewer 無從核對核准範圍只含使用者接受的答案（review-a42f00e NICE TO HAVE 5）。2026-11-25 使用者選列為已知限制：這是選「每次核准一句」時接受的取捨，多數情況會走看過清單後核准 |
+| 單行的前提：每個現存 Scenario 都出現在核准來源的某一句，標過 `待重新核准` 的另須出現在重新核准的那一句 | 僅靜態撰寫 | review-a42f00e NICE TO HAVE 4 後補，讓 reviewer 不必實跑就能核對分批或修訂時誤用單行；修訂的部分依 review-80d52c2 NICE TO HAVE 3 補上，review-3ce9f7b 後改用 `待重新核准` 界定範圍；沒有實跑案例 |
 
 ## 已知的驗證限制
 
@@ -456,12 +461,8 @@
 ## 維護方式
 
 - 新增或修改規則時，在對應版本區塊加一列，預設狀態為「僅靜態撰寫」。
+- 版本區塊依版本號由舊到新排列；新版本的區塊加在「已知的驗證限制」之前。
 - 收到下游實跑回饋時，更新狀態並寫明**可指認的來源**（專案、issue 編號、日期、觀察到的具體結果）；不接受「應該可行」這類無來源的升級。
 - 規則在實跑中被發現執行不了時，標為「曾失效並修正」並保留原因——那是這份文件最有價值的部分。
 - 「下游套用（經通知）」：下游 agent 收到含該規則的更新通知後照做成功。它證明規則寫得清楚、做得出來，不證明 agent 在一般工作中會自行觸發；不能據此升為「已實跑驗證」。
 - 日期一律使用系統當下日期，格式 `YYYY-MM-DD`。
-
-## 2026-11-19 審查時機與獨立呼叫
-
-- WF-34 主路徑已部分實跑。以 issue-0003 的 `build_review_creates_state` 建立拋棄式專案，在獨立 Codex session 執行 `/dev-cycle 3101`。協調者自動派出獨立 reviewer，審查 `8412853..c1a0402`，兩項驗收與一項回歸測試通過。審查報告與現行指標一併提交為 `45e9a24`，`verify-artifact.py` 確認 PASS 有效，再產生本機 PR 說明。無遠端，平台建 PR 與版本核對未執行；退回、更新既有 PR 與豁免對照組僅靜態覆核。
-- WF-35 已在獨立 Codex session 實跑。輸入為 `/review 69534cebbcb239c67f339a86a2aa030f37dc1a21`。reviewer 比對父提交 `8078301`，執行兩版的金額計算，指出 3 件、單價 10 的結果由 30 變 13，以及 0 件由 0 變 10。只回覆發現與規格限制；複查 HEAD 及 `git status --short`，指定提交與乾淨工作樹皆維持原狀。
