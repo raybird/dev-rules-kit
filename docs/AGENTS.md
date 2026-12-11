@@ -206,8 +206,8 @@ issue 中實際出事或差點出事、其他 issue 可能重踩的坑，依 [do
 
 ---
 
-**文件版本**: 2.18
+**文件版本**: 2.19
 **流程契約**: 2.8
-**最後更新**: 2026-11-24
+**最後更新**: 2026-12-12
 
 各版異動見 kit 的 [CHANGELOG](https://github.com/raybird/dev-rules-kit/blob/main/CHANGELOG.md)。

@@ -12,6 +12,45 @@
 
 ---
 
+## [5.5.0] - 2026-12-12
+
+git-squash 要在交付分支本身改寫歷史來 squash 時，先依審查與核准的規定處理並告知使用者；其餘技能文字修訂、release 壓縮檔排除更多維護紀錄。文件版本 2.18 → 2.19，流程契約不變（2.8）。
+
+### 新增（`skills/git-squash/`）
+
+- 專案有 `docs/agents/`、交付分支已有審查報告或核准 commit，而且要在交付分支本身改寫歷史來 squash（例如 `git rebase -i`、`git reset --soft` 後重新提交）時，依 review-evidence.md「審查之後的提交」與 acceptance.md「規格修訂的查核」中核准 SHA 被改寫的規定處理（是否需要重新審查、重寫前保存核准內容與來源、重寫後核對相符才映射新 SHA），並先告知使用者影響。對目標分支執行的 `git merge --squash` 不改寫交付分支，照常提供、不必告知。原本 git-squash 沒有提到改寫歷史會讓審查報告與核准 commit 指向的 SHA 失效。
+- 專案有 `docs/agents/` 時宣告最低流程契約 2.4；結尾補完成判準。
+
+### 變更（`skills/`）
+
+- description 改成以觸發時機開頭：dev-cycle 補「issue N 到哪了」「有哪些 issue 沒收尾」等查詢與懸置掃描的說法；git-squash 補要把分支 squash 成一個提交、或要彙整整個分支的 squash 提交訊息時；code-simplify 補 execute-task 綠燈後的精煉與使用者要求簡化指定程式碼時。
+- code-simplify 精簡：刪除開頭的人設與第 4 節「維持適度平衡」清單，清單各項併入第 3 節對應的項目；精煉流程每步加上名稱。要求與步驟順序不變。
+- writing-rules：「本 kit 的額外約束」一節移除，雙語同步、改完跑檢查與版本分離由根目錄 AGENTS.md「維護規範」承載（版本分離一句移入該處），效果指標見 docs/workflow-regression.md；「核心層字串維持原樣」移到「用詞」，與最低流程契約宣告都改為專案有 `docs/AGENTS.md` 時才適用。下游用 writing-rules 寫自己的規範時，不再讀到只對本 kit 有意義的約束。
+- review 步驟 5 拆成子項目，每個動作一行，文字與拆行前相同。
+- skills/README.md 刪除與目錄重複的樹狀圖及通用的「使用方式」，dev-cycle 使用方式補懸置掃描，文件版本 2.3；根目錄 README 的技能清單改指 docs/usage.md。
+
+### 變更（`docs/AGENTS.md`）
+
+- 「待確認事項」表格後的段落拆成清單，一句一項，文字與拆行前相同。文件版本 2.18 → 2.19，流程契約不變。
+
+### 變更（release 壓縮檔、維護紀錄）
+
+- `.gitattributes`：release 壓縮檔另外排除 `docs/superpowers/`、`docs/reviews/`、`docs/workflow-results/`（v3 之前的設計稿、舊位置的審查報告、回歸實跑紀錄）。get.sh 安裝的發行版目錄裡，docs/rule-verification-status.md、docs/workflow-regression.md 與本檔指向 `docs/workflow-results/` 的連結因此失效，repo 內仍有效。
+- docs/rule-verification-status.md 的版本區塊統一由舊到新排列；原本沒有版本號的「審查時機與獨立呼叫」一節標為 v5.1.0。`.serena/memories` 對齊現行根目錄 AGENTS.md。
+- 根目錄 AGENTS.md「刻意不管」表新增一列：審查通過後的文字修正延後或不修、issue 目錄外文件的去處，由使用者逐案決定，目錄外文件的固定做法登記在 project.md（[issue #21](https://github.com/raybird/dev-rules-kit/issues/21)，調查下游後判定不修復，附重新評估條件）。不改 rules/、skills/、docs/AGENTS.md、docs/agents/ 與檢查工具。
+
+### 驗證
+
+- 五項檢查通過；`git archive --worktree-attributes` 產生的壓縮檔不含 `docs/issues/`、`docs/superpowers/`、`docs/reviews/`、`docs/workflow-results/`。
+- 技能文字修訂經兩輪獨立審查：第一輪 2 項 MUST FIX、6 項 SHOULD FIX，全部修正後增量覆審沒有新問題。
+- 沒有實跑 workflow-regression。code-simplify、review 步驟 5 與 docs/AGENTS.md「待確認事項」的「語意不變」只有靜態覆核與獨立審查；git-squash 的改寫歷史告知、description 改寫後的載入時機都只靜態撰寫。
+- 沒有做下游試用（使用者決定）。
+
+### 下游更新
+
+- 技能照平常的安裝方式更新；核心 `docs/` 以 `init-project.py --update` 更新到 2.19，只有拆行，不更新也不影響判定。
+- git-squash 在專案有 `docs/agents/` 時需要流程契約 2.4；docs 低於 2.4 的專案依 docs/AGENTS.md「核心層齊備性檢查」回報落差。
+
 ## [5.4.0] - 2026-11-25
 
 核准紀錄與審查之後的提交規則精簡（[issue #17](https://github.com/raybird/dev-rules-kit/issues/17)，由 #12 的問題 6、7 分出）。文件版本 2.17 → 2.18，流程契約不變。

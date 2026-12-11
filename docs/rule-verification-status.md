@@ -450,6 +450,17 @@
 | 已知限制：只以逐題答案核准、使用者沒看過驗收條件清單時，核准來源只記題號對應的驗收編號 | 僅靜態撰寫 | 答案內容只留在 agent 寫的 Scenario 裡，沒有登記成待確認事項的提問，reviewer 無從核對核准範圍只含使用者接受的答案（review-a42f00e NICE TO HAVE 5）。2026-11-25 使用者選列為已知限制：這是選「每次核准一句」時接受的取捨，多數情況會走看過清單後核准 |
 | 單行的前提：每個現存 Scenario 都出現在核准來源的某一句，標過 `待重新核准` 的另須出現在重新核准的那一句 | 僅靜態撰寫 | review-a42f00e NICE TO HAVE 4 後補，讓 reviewer 不必實跑就能核對分批或修訂時誤用單行；修訂的部分依 review-80d52c2 NICE TO HAVE 3 補上，review-3ce9f7b 後改用 `待重新核准` 界定範圍；沒有實跑案例 |
 
+## v5.5.0 — 技能文字修訂與 git-squash 改寫歷史的告知（2026-12-12）
+
+沒有做下游試用（使用者 2026-12-12 決定），也沒有實跑 workflow-regression；技能文字修訂經兩輪獨立審查（第一輪 2 項 MUST FIX、6 項 SHOULD FIX，全部修正後增量覆審沒有新問題）。review 步驟 5 與 docs/AGENTS.md「待確認事項」只拆行，去掉空白與標點後與拆行前相同，不另列。
+
+| 規則 | 狀態 | 驗證來源 |
+|---|---|---|
+| git-squash：專案有 `docs/agents/`、交付分支已有審查報告或核准 commit，且要在交付分支本身改寫歷史來 squash 時，依 review-evidence.md 與 acceptance.md 的規定處理並先告知使用者；對目標分支的 `git merge --squash` 照常提供、不告知 | 僅靜態撰寫 | 使用者 2026-12-11 決定新增（`7eea571`）；`b43f515` 把觸發改為在交付分支本身改寫歷史時、動作改為依兩份規定處理並告知。沒有 agent 實跑 |
+| git-squash 只在專案有 `docs/agents/` 時宣告最低流程契約 2.4；writing-rules 的契約宣告與「核心層字串維持原樣」改為專案有 `docs/AGENTS.md` 時才適用 | 僅靜態撰寫 | 沒有以缺 docs/ 或 2.3 以下 docs 配新技能的 agent 實跑 |
+| dev-cycle、git-squash、code-simplify 的 description 改以觸發時機開頭，補查詢、懸置掃描、squash 訊息、綠燈後精煉等說法 | 僅靜態撰寫 | description 是 pointer，決定技能何時載入；改寫後是否在該載入時載入、是否誤觸發，沒有在宿主新 session 實跑 |
+| code-simplify 刪除人設與「維持適度平衡」清單，清單各項併入第 3 節；要求與步驟順序不變 | 僅靜態撰寫 | 靜態覆核與兩輪獨立審查；精簡時被加強或縮窄的句子在 `ccc1b73` 改回。精煉結果是否與修訂前相同沒有實跑比對 |
+
 ## 已知的驗證限制
 
 - **樣本數 n=2，且同源**：line-oa-plus 與 googleBooking 同屬一位使用者、跑同一套 kit、工作流程相近。**兩者共有的盲點照不出來**——例如多人並行 review、非中文協作者、非 Firebase 系技術棧的情境，今天完全沒有覆蓋。
