@@ -4,6 +4,7 @@
 8131eedb6c1b230536bda1251d452902c41970d9d0910908fc6af85b92f0a1b8  code-simplify/SKILL.md  v1.5.0  v2.3.1
 ef05168df3eba01b666cb476d9543773ca8da292c7c3f29b77dc6ba493bd78b8  code-simplify/SKILL.md  v2.4.0  v3.0.0
 7571749062a261bf3d50ad4a751b1a61fc3f31b73cf858a667ef201fa9a9649a  code-simplify/SKILL.md  v4.0.0  v5.4.0
+707317f074b4b6fe2da867b47131f084d99be79dc40bef9288bfefdd58d5ebd9  code-simplify/SKILL.md  v5.4.0  v5.4.0
 b037a2ce8e6d170040c43ac266ab9e35a66c19d991b75f6d3f77ab24ed45b896  create-commit/SKILL.md  v1.0.0  v1.3.0
 31f8d2790b9f414ed78a98f5796ec412c65a2c5a753e1197fbd2f6e62d875c4e  create-commit/SKILL.md  v1.3.1  v1.3.3
 81d7d069195214d6a1d2ad1d615e75a0c75863760e9be5e0f4b37c809666f7f4  create-commit/SKILL.md  v1.3.4  v2.3.1
@@ -89,6 +90,7 @@ f32747ef6fb4723a55021ee9be6bef2f09ffbb5ecc5c1c70e30b32f8eee3347b  dev-cycle/SKIL
 f43e55f00b039babd861cfdcd6ad93abb7500fb1f007ed81f6f449f22b949f2e  dev-cycle/SKILL.md  v5.1.0  v5.1.0
 03eb5b3a81917e7c074de0708fc4cde0d18e9c6eb1e74b1988872fe65104ce94  dev-cycle/SKILL.md  v5.2.0  v5.2.0
 c40d6a1528fabd857cb28c80dfd989570e961f292a6dae639f8549abb0cf3328  dev-cycle/SKILL.md  v5.3.0  v5.4.0
+3e8346c2a69924ea8efc674617d78ee54e111684b1f9710a7b3b29043d7e4763  dev-cycle/SKILL.md  v5.4.0  v5.4.0
 fb92d2ebe9316e266d7b246fb3b1882f77b54663a21bcde61e4d1ad0af75759a  dev-cycle/references/pending-scan.md  v4.10.0  v4.10.0
 f1a03accca42595a00b89a2d258d3af4b8336d76327b978b9f52167542f1d29d  dev-cycle/references/pending-scan.md  v4.11.0  v5.2.0
 64b1fc3f37c5e72c6da14ae737a45c42d51224f6efdbbccbe21243bd51b09cb6  dev-cycle/references/pending-scan.md  v4.7.0  v4.7.0
@@ -130,6 +132,7 @@ c87ca167432559f76494d4426f6d0c224a3786dba12eae4c735783cac09c0595  git-squash/SKI
 5551e6d537f6508849133f4aba7bf1aa84cbb4b86ceb250cb4899296e48d0152  git-squash/SKILL.md  v1.5.0  v2.3.1
 b95822d957e26275ad9c7bf2a650c81522cc5d3365448c87c92b148991a8fc49  git-squash/SKILL.md  v2.4.0  v3.0.0
 0caf109ba5af45dcbb8fe31aad73c1fa648cbd85e0235d2d90a68f1354e77d8c  git-squash/SKILL.md  v4.0.0  v5.4.0
+551ed4b75ff9f9277d1137171f519ad0768475936a819da08f6c155594a73cde  git-squash/SKILL.md  v5.4.0  v5.4.0
 c774019a410837f0a2d49baef3ec9bad4c9d74439225eb37e34951bdc3bdcf0f  new-issue/SKILL.md  v1.0.0  v1.1.0
 b83a871b96cde289e031aebe0666e96bee3a456181568645fca2e9c449f184ed  new-issue/SKILL.md  v1.2.0  v1.2.0
 a3ee197ddf2bc9f0e87bbd5f6456fa895e43b5b0e663e4ff6b939146a580fda6  new-issue/SKILL.md  v1.3.0  v1.3.0
@@ -188,6 +191,7 @@ e9038d5e115ae6fa8887e81cf7957840a79b0cdb9617a48565cbb16442de7bf3  review/SKILL.m
 a23c2cc49370e09d24773715c291fc8860cce0181153d53e08d31ba8efb96f33  review/SKILL.md  v5.2.0  v5.2.0
 7174c5e58bec5c19c75ca878479c8753c846c35b0ef6f8995b13687388ad76cc  review/SKILL.md  v5.3.0  v5.3.0
 764fe7839b7571738c32071fa1399d9a730681da3ade4b108145f365004bd2b4  review/SKILL.md  v5.4.0  v5.4.0
+b7c84305ac73a73130b71052fff7d8b8ccd7923710c0fb2166c19b9e059ab2ab  review/SKILL.md  v5.4.0  v5.4.0
 e2d596af74cf241689c23dbda61bff53714a15d3904581e203bfd34f8e55fd90  review/references/frozen-content.md  v5.4.0  v5.4.0
 2d1075d6853c8f2fe11ed03e88cce1c916e427c676283658685b1d952ee4c612  review/scripts/verify-artifact.py  v4.0.0  v4.8.1
 445f851492ab011f3ff388ff08fd0d881b259d02ee1ff2b57be4a58c0d40fa95  review/scripts/verify-artifact.py  v4.10.0  v4.10.0
@@ -203,3 +207,4 @@ e17fc9ab060f68a97b8793227db8f43f32f4c2c8eb6afd5ca23f5de4bdf2b971  review/scripts
 93560503079f151331400c451f875bd7d9fc5ecfa9487c33c45174ca35512a53  writing-rules/SKILL.md  v3.0.0  v3.0.0
 5113c15bac3cad5f3c0ec20efe31ea39c00f6ae14387233709d06b60f41060f7  writing-rules/SKILL.md  v4.0.0  v4.4.0
 cc0a0d6f1c293faf38c9cd8dce252553ecd792bbdb7ce9f3fec55ab0aa537c68  writing-rules/SKILL.md  v4.4.1  v5.4.0
+356a1e034bff80c83131bd54c08d8eba809b8e989a45e3636c4eeac67c814f8e  writing-rules/SKILL.md  v5.4.0  v5.4.0

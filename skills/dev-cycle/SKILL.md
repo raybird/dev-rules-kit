@@ -1,6 +1,6 @@
 ---
 name: dev-cycle
-description: 查詢 issue 進度或依既有授權自動推進需求、實作、獨立審查與 PR；使用「繼續 issue」或 /dev-cycle 時使用。
+description: 「issue N 到哪了」「有哪些 issue 沒收尾」「繼續 issue」或 /dev-cycle 時使用：查詢進度、掃描懸置 issue，或依既有授權自動推進需求、實作、獨立審查與 PR。
 ---
 
 > 本 skill 需要 `docs/AGENTS.md` **流程契約 2.2**；相容性依該檔「核心層齊備性檢查」。

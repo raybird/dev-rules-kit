@@ -93,9 +93,9 @@ python3 ~/Tools/dev-rules-kit/scripts/init-project.py /path/to/project --update
 
 | 想了解 | 看這裡 |
 |---|---|
-| 完整流程、查詢與等待、PR 與 review | [docs/usage.md](docs/usage.md) |
+| 完整流程、查詢與等待、PR 與 review、技能清單 | [docs/usage.md](docs/usage.md) |
 | 規則檔安裝、Claude Code 掛載方式 | [rules/README.md](rules/README.md) |
-| 技能清單與各平台安裝路徑 | [skills/README.md](skills/README.md) |
+| 各平台的技能安裝路徑 | [skills/README.md](skills/README.md) |
 | 搭配工具：推薦 Serena、GitNexus；Superpowers 選用（預設不使用） | [docs/setup/tools.md](docs/setup/tools.md) |
 | 下游文件規範（分級、核准、驗證、審查） | [docs/AGENTS.md](docs/AGENTS.md) |
 | 維護本 kit | [AGENTS.md](AGENTS.md) |

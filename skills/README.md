@@ -2,24 +2,6 @@
 
 此目錄包含各種開發技能（skills），用於標準化 AI Agent 的開發輔助功能。本 kit 的流程只以 skill 提供，各平台都從這裡安裝。
 
-## 專案目錄結構
-
-```
-dev-rules-kit/
-└── skills/              # 技能定義（五個平台共用）
-    ├── code-simplify/
-    ├── create-commit/
-    ├── create-pr/
-    ├── decompose/
-    ├── dev-cycle/       # 追蹤與推進開發閉環的協調技能
-    ├── execute-task/
-    ├── git-squash/
-    ├── new-issue/
-    ├── project-worktrees/
-    ├── review/
-    └── writing-rules/
-```
-
 ## 安裝方式
 
 各平台的全域 skills 目錄如下，複製後每個技能會成為 `<平台 skills 目錄>/<name>/SKILL.md`：
@@ -63,23 +45,20 @@ bash scripts/install.sh claude
 
 驗證：Codex 在對話框輸入 `/skills` 或以 `$` 提及技能；其他平台輸入 `/`。應可找到 `decompose`、`create-commit`、`new-issue`、`dev-cycle` 等技能。
 
-> **`dev-cycle` 使用方式**：這是一個 orchestration skill，除了 `/dev-cycle` 指令外，也可用自然語言觸發——直接說「issue 3396 到哪了」（查詢模式）或「繼續 3396」（推進模式），AI 會自動偵測 issue 目前所在階段並執行下一步。若未自動載入，可手動告知 AI 參考 `skills/dev-cycle/SKILL.md`。
+> **`dev-cycle` 使用方式**：這是一個 orchestration skill，除了 `/dev-cycle` 指令外，也可用自然語言觸發——直接說「issue 3396 到哪了」（查詢模式）或「繼續 3396」（推進模式），AI 會自動偵測 issue 目前所在階段並執行下一步。未指定 issue 而問「有哪些 issue 沒收尾」時，改做唯讀的懸置掃描。若未自動載入，可手動告知 AI 參考 `skills/dev-cycle/SKILL.md`。
 
 規則檔的安裝位置見 [rules/README.md](../rules/README.md#安裝方式)；外部工具（Serena / GitNexus / Superpowers）見 [docs/setup/tools.md](../docs/setup/tools.md)。
-
-## 使用方式
-
-各技能以 `SKILL.md` 文件定義，包含：
-
-- **描述**：技能用途與適用場景
-- **輸入**：執行技能前需要讀取的文件或資訊
-- **執行步驟**：具體的操作指引
-- **輸出**：預期的輸出格式與內容
 
 ## 維護紀錄
 
 | 日期 | 異動 | 說明 |
 |------|------|------|
+| 2026-12-11 | 精簡與補述 | 刪除與 `skills/` 目錄重複的樹狀圖及通用的「使用方式」；dev-cycle 使用方式補上懸置掃描 |
+| 2026-12-11 | 補記維護紀錄 | 補上 2026-09-29 至 2026-11-17 漏記的異動，更新「最後更新」 |
+| 2026-11-17 | `--check` 有差異時 exit 1 | `install.sh --check` 有技能與本 kit 不同時 exit 1（v5.0.0） |
+| 2026-11-17 | 新增 get.sh 與技能備份 | 不 clone 也可用 `scripts/get.sh` 安裝；同名技能不屬於任何一版 kit（依 `scripts/skill-hashes.txt`）時先備份到 `skill-backups/` 再覆蓋，`--dry-run` 列出要備份的技能，`--check` 唯讀列出各技能狀態（v5.0.0） |
+| 2026-11-03 | 更新 verify-artifact 說明 | `review` 內的 `scripts/verify-artifact.py` 改稱審查後提交的有效性檢查器（v4.9.0） |
+| 2026-09-29 | 更新初始化連結 | 「詳見」連結改指 README 的「快速開始」（v4.4.0） |
 | 2026-09-24 | 新增 project-worktrees | 建立與移除開發、審查用 git worktree；專案位置與認證方式由 `docs/agents/project.md` 提供 |
 | 2026-09-18 | 新增 Codex | 安裝器支援自動偵測 Codex，並安裝到 `~/.codex/skills/` |
 | 2026-09-11 | 移除 workflows 與 Windsurf | 本 kit 只提供 skills，並停止支援 Windsurf；說明舊 workflow 副本的處理 |
@@ -95,6 +74,6 @@ bash scripts/install.sh claude
 ---
 
 **建立日期**: 2026-05-08  
-**最後更新**: 2026-09-24
-**文件版本**: 2.2
+**最後更新**: 2026-12-11
+**文件版本**: 2.3
 **適用範圍**: `skills/` 資料夾所有技能

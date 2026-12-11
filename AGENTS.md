@@ -63,7 +63,7 @@ python3 scripts/test-evidence.py
 - 修改規則、技能、本檔或 docs/agents/ 前使用 [writing-rules](skills/writing-rules/SKILL.md)。新增內容先檢查能否擴充既有檔；歷史原因主要放維護紀錄。
 - Markdown、commit 與 PR 使用繁體中文；英版 rules 例外。日期區分本次系統日期、歷史事件與未來窗口，不能全部改為今天。Commit 不加入 `Co-Authored-By: Claude`。
 - `SKILL.md` 必須有 YAML frontmatter 的 `name:` 與 `description:`；name 與目錄同名，description 同時說用途與觸發時機。
-- 引用下游核心規範的技能宣告最低流程契約，不與文件編輯版本同步跳號。相容版本也須檢查引用章節與語意。
+- 引用下游核心規範的技能宣告最低流程契約，不與文件編輯版本同步跳號。相容版本也須檢查引用章節與語意。改 `docs/AGENTS.md` 或 `docs/agents/` 時，純文字修訂只升文件版本；新增相容能力升流程契約 minor，不相容的語意或結構改變升 major（定義在 docs/AGENTS.md「核心層齊備性檢查」）。
 - 雙語 rules 一起改，`##` 章節數與順序對應；check-kit 只查結構，語意同步另覆核。
 - issue 的任務與證據各有唯一來源；狀態與 Git 證據修正時同步檢查 dev-cycle、執行、review 與 PR 分支。使用者可明確豁免流程，但不能豁免誠實回報。
 - 各階段預設走本地流程；Superpowers 只在使用者明確要求時使用，產物位置與 gate 仍依本 kit。對應關係：brainstorming 對應需要探索的新需求；writing-plans 對應 decompose；test-driven-development 對應 execute-task；requesting-code-review 對應 review；verification-before-completion 對應 create-pr。已有核准或等價證據不因引擎切換失效。

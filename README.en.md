@@ -97,9 +97,9 @@ Updates only overwrite unmodified core documents; if local modifications exist, 
 
 | Topic | Reference |
 |---|---|
-| Complete workflow, queries & waiting states, PR & review | [docs/usage.md](docs/usage.md) |
+| Complete workflow, queries & waiting states, PR & review, skill list | [docs/usage.md](docs/usage.md) |
 | Behavior rules installation & Claude Code mounting | [rules/README.md](rules/README.md) |
-| Skills directory & target platform paths | [skills/README.md](skills/README.md) |
+| Skill installation paths per platform | [skills/README.md](skills/README.md) |
 | Companion tools: Serena, GitNexus; Superpowers (optional) | [docs/setup/tools.md](docs/setup/tools.md) |
 | Downstream document specifications (Tiers, approvals, verification, review) | [docs/AGENTS.md](docs/AGENTS.md) |
 | Maintaining this kit | [AGENTS.md](AGENTS.md) |
