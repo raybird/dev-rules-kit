@@ -206,4 +206,4 @@ e17fc9ab060f68a97b8793227db8f43f32f4c2c8eb6afd5ca23f5de4bdf2b971  review/scripts
 93560503079f151331400c451f875bd7d9fc5ecfa9487c33c45174ca35512a53  writing-rules/SKILL.md  v3.0.0  v3.0.0
 5113c15bac3cad5f3c0ec20efe31ea39c00f6ae14387233709d06b60f41060f7  writing-rules/SKILL.md  v4.0.0  v4.4.0
 cc0a0d6f1c293faf38c9cd8dce252553ecd792bbdb7ce9f3fec55ab0aa537c68  writing-rules/SKILL.md  v4.4.1  v5.4.0
-da898dbbce8d2d4e10d4bf8455912cf6390b3c2c34e68d9f4bc6b3a483510a36  writing-rules/SKILL.md  v5.4.0  v5.4.0
+356a1e034bff80c83131bd54c08d8eba809b8e989a45e3636c4eeac67c814f8e  writing-rules/SKILL.md  v5.4.0  v5.4.0
