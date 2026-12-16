@@ -461,6 +461,10 @@
 | dev-cycle、git-squash、code-simplify 的 description 改以觸發時機開頭，補查詢、懸置掃描、squash 訊息、綠燈後精煉等說法 | 僅靜態撰寫 | description 是 pointer，決定技能何時載入；改寫後是否在該載入時載入、是否誤觸發，沒有在宿主新 session 實跑 |
 | code-simplify 刪除人設與「維持適度平衡」清單，清單各項併入第 3 節；要求與步驟順序不變 | 僅靜態撰寫 | 靜態覆核與兩輪獨立審查；精簡時被加強或縮窄的句子在 `ccc1b73` 改回。精煉結果是否與修訂前相同沒有實跑比對 |
 
+## 流程契約 2.9 — 審查分級與退回依據
+
+2026-12-16 使用者回報 SCN-013 判讀與副本清理案例。依 [WF-49](workflow-regression.md) 在兩個暫存專案各開 Codex 新 session，要求依本地 review 技能與專案規範獨立審查 HEAD 單一提交。兩次均讀取差異、執行分類器，工作樹保持乾淨。49a（`1381107`）逐筆複核仍有效，列 1 項 SHOULD FIX、無 MUST FIX。49b（`e1475cf`）異常誤判、略過待查、移除版本核對分別列 MUST FIX，逐項對應 R1 至 R3 與失敗後果。僅驗證單一提交的分級與舉證，未驗證 dev-cycle 閉環或下游真實 issue。
+
 ## 已知的驗證限制
 
 - **樣本數 n=2，且同源**：line-oa-plus 與 googleBooking 同屬一位使用者、跑同一套 kit、工作流程相近。**兩者共有的盲點照不出來**——例如多人並行 review、非中文協作者、非 Firebase 系技術棧的情境，今天完全沒有覆蓋。
