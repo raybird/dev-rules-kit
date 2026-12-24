@@ -171,6 +171,7 @@ Feature: 以顧問方式推進 issue
 | TBD-5 | 籠統委派涵不涵蓋三件事：把 SHOULD FIX 記入待確認、不修 NICE TO HAVE、PASS 之後提交會讓它失效的內容（review-7c9c43a 的 S3） | 已解決：2026-12-24 使用者對三項建議答案回覆「這建議」：SHOULD FIX 記入待確認須點名；不修 NICE TO HAVE 由籠統委派涵蓋；PASS 之後提交會讓它失效的內容由使用者決定，修正審查建議除外 | acceptance.md「委派裁決」表格 |
 | TBD-6 | 修正審查建議會帶來驗收條件沒寫的新行為時（例如格式錯誤改為拋出例外），籠統委派涵不涵蓋（review-c4793a5 的 S1） | 已解決：2026-12-24 使用者選建議答案，不涵蓋，帶回給使用者 | acceptance.md「委派裁決」、SCN-001 |
 | TBD-7 | TBD-5 的答案要不要寫進 SCN-001、SCN-003 並重新核准（review-c4793a5 的 S5） | 已解決：2026-12-24 使用者選建議答案，寫進 SCN-001、SCN-003 並重新核准；NICE TO HAVE 記入待確認也由籠統委派涵蓋 | SCN-001、SCN-003 |
+| TBD-8 | review-c3e5819 的 3 項 SHOULD FIX 與 5 項 NICE TO HAVE 怎麼處理 | 已解決：2026-12-24 使用者回覆「可以都照建議修正」，8 項都修正後做增量覆審 | acceptance.md「委派裁決」、dev-advisor 技能、計畫與結果紀錄 |
 
 ## Gate 豁免紀錄
 

@@ -25,7 +25,7 @@
 
 ### 變更（`docs/agents/acceptance.md`、`docs/AGENTS.md`、`skills/review/`）
 
-- acceptance.md 新增「委派裁決」：「有問題由你判斷」這類籠統委派涵蓋實作取捨、把審查建議選為修正，以及 NICE TO HAVE 記入待確認或不修，但修正會帶來驗收條件沒寫的新行為時要帶回；核准驗收條件要點名驗收條件；合併、部署、發版、豁免 gate、不修 MUST FIX 或 SHOULD FIX、把 SHOULD FIX 記入待確認、審查 PASS 之後提交會讓它失效的內容（修正審查建議除外）等要點名該事項。沒涵蓋的事項在待確認事項記成 `待確認` 並帶回。代決都記委派日期與使用者原話。
+- acceptance.md 新增「委派裁決」：「有問題由你判斷」這類籠統委派涵蓋實作取捨、把審查建議選為修正，以及 NICE TO HAVE 記入待確認或不修，但修正審查發現會帶來驗收條件沒寫的新行為時要帶回；核准驗收條件要點名驗收條件；合併、部署、發版、豁免 gate、不修 MUST FIX 或 SHOULD FIX、把 SHOULD FIX 記入待確認、審查 PASS 之後提交會讓它失效的內容（修正審查建議除外）等要點名該事項。沒涵蓋的事項在待確認事項記成 `待確認` 並帶回。代決都記委派日期與使用者原話。
 - review 步驟 3 查核由顧問核准的驗收條件：缺委派日期或原話、或委派沒有點名驗收條件時列 MUST FIX。
 
 ### 變更（`docs/agents/project.md`、`scripts/init-project.py`）
