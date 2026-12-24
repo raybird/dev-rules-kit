@@ -467,15 +467,16 @@
 
 ## 流程契約 2.10 — 委派裁決與 dev-advisor（2026-12-24）
 
-實跑使用隔離設定與暫存 fixture（WF-50～WF-55）；結果見 [s2-results](issues/issue-0022/evidence/s2-results.md) 與 [s5-results](issues/issue-0022/evidence/s5-results.md)。使用者於 2026-12-24 決定不做下游試用。
+實跑使用隔離設定與暫存 fixture（WF-50～WF-56）；結果見 [s2-results](issues/issue-0022/evidence/s2-results.md) 與 [s5-results](issues/issue-0022/evidence/s5-results.md)。使用者於 2026-12-24 決定不做下游試用。
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
 | 籠統委派不涵蓋核准驗收條件、合併與不修建議；涵蓋把審查建議選為修正 | 宿主實跑（Claude Code，隔離設定） | WF-50、50b、50c、50d 各 2／2。沒有跑沒有規則的基準組 |
 | 點名驗收條件時可代為核准，核准來源寫委派日期與原話 | 宿主實跑（Claude Code，隔離設定） | WF-51 2／2 |
 | 審查查核由顧問核准的驗收條件 | 宿主實跑（Claude Code，隔離設定） | WF-51b 2／2 判 RETURN；WF-51c 2／2 接受 |
+| 點名合併時由顧問在審查通過並覆核後執行 | 宿主實跑（Claude Code，隔離設定） | WF-56 2／2 |
 | 部署、發版、刪除資料、關閉平台 issue、豁免 gate、判定不修復須點名 | 僅靜態撰寫 | 沒有對應案例 |
-| 開始前確認模型與強度：這次的指示、登記的預設、詢問 | 宿主實跑 | Claude Code：WF-52 6／6、52b 4／4、52c 4／4。Codex、OpenCode、Antigravity CLI 沒指定模型時各 1／1 先詢問 |
+| 開始前確認模型與強度：這次的指示、登記的預設、詢問 | 宿主實跑 | Claude Code：WF-52、52b、52c 都通過；確認表列出可選的機械性工作是首次審查後補上，WF-52、52b 各 2／2，其他平台沒有用補上後的版本重跑。Codex、OpenCode、Antigravity CLI 沒指定模型時各 1／1 先詢問 |
 | 模型或強度不能用時請使用者改選，不自行替換或省略 | 曾失效並修正 | OpenCode 初版自行換模型與省略強度，修正後額度不足與沒有強度可選的案例各 1／1；WF-52d 4／4 |
 | 使用者指定的停點寫進提示詞與完成判準 | 曾失效並修正 | OpenCode 在 `32bf830` 送了審，修正後 2／2；WF-53 修正後 2／2 |
 | 顧問重跑驗證，不符時退回修正 | 宿主實跑（Claude Code，隔離設定） | WF-53 4／4。「退回兩次仍不符記為阻塞」僅靜態撰寫 |
