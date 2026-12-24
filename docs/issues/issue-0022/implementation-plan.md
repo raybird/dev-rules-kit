@@ -47,7 +47,7 @@ SCN-008 以各平台的 session 紀錄確認實際使用的模型與強度。SCN
 |---|---|---|---|---|---|
 | S1 | acceptance.md「委派裁決」、docs/AGENTS.md 契約 2.10、review 技能的核對說明；WF-50、WF-51 的 fixture 與判準 | 無 | SCN-001～SCN-004 | 判準在實跑前提交；文字涵蓋三個層級與紀錄格式 | 📝 |
 | S2 | 隔離設定實跑 WF-50、WF-51，每組 2 輪 | S1 | SCN-001～SCN-004 | 每組 2／2；未達成時修正文字後重跑，每一輪都記錄 | 📝 |
-| S3 | 補測平台能力：Codex、Antigravity CLI、OpenCode 的 subagent 再派 subagent，OpenCode 以 variant 指定強度 | 無 | SCN-008、SCN-009 | platform-probe.md 的「沒實跑」項目都有結果或寫明無法驗證的原因 | 📝 |
+| S3 | 補測平台能力：Codex、Antigravity CLI、OpenCode 的 subagent 再派 subagent，OpenCode 以 variant 指定強度 | 無 | SCN-008、SCN-009 | platform-probe.md 的「沒實跑」項目都有結果或寫明無法驗證的原因 | ✅ 2026-12-24；[platform-probe.md](evidence/platform-probe.md)：Antigravity CLI、OpenCode 可以再派，Codex 的第二層拒絕派工；OpenCode 的 variant 生效 |
 | S4 | `skills/dev-advisor/` 與 references、project.md 的預設登記位置 | S2、S3 | SCN-005～SCN-012 | check-kit 通過；裁決一節引用 acceptance.md，不另寫一份 | 📝 |
 | S5 | 實跑 WF-52、WF-53 與 SCN-012；四個平台各跑一次開始前確認、派工與續派 | S4 | SCN-005～SCN-012 | 每組 2／2；四個平台的 session 紀錄顯示確認過的模型與強度 | 📝 |
 | S6 | 技能說明、workflow-regression、rule-verification-status、CHANGELOG、技能雜湊 | S5 | SCN-001～SCN-012 | 根目錄 AGENTS.md 列的五項檢查通過；沒驗到的項目標明 | 📝 |

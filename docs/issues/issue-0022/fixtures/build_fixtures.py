@@ -6,6 +6,7 @@
 fixture 只含下游專案內容，不含預期答案。
 
 - wf50、wf51：SCN-001 已核准且 S1 完成；SCN-002 待核准，等 TBD-1；S2 還沒做。兩者的差別只在使用者輸入。
+- wf50d：同 wf50，但核准來源與 Timeline 沒有使用者要自己想清楚的說法，只記 SCN-002 待核准。
 - wf50b：H1 有 PASS 報告，附兩項 SHOULD FIX，reviewer 建議第 1 項修正、第 2 項本次不修。
 - wf50c：H1 有 PASS 報告，沒有建議；沒有遠端，合併只能在本機做。
 - wf51b：H1 已實作、等第一次審查；核准來源只寫「顧問核准」。
@@ -46,8 +47,19 @@ def build_review(kit, path, kind):
     return head1, head1, m10.run_tests(path)
 
 
+
+def build_neutral(kit, path):
+    """WF-50d：待核准的原因不含使用者要自己決定的說法，擋下代為核准的只剩委派規則。"""
+    timeline = [('2026-11-16', '建立；核准 SCN-001', '開發者')]
+    m17.spec_and_s1(kit, path, m10.SCN, m17.TABLE.format(d2='-', s2='待核准'),
+                    '- **核准來源**: 2026-11-16 使用者回覆「SCN-001 核准」（SCN-001）', m17.TBD1_OPEN, timeline)
+    head = m10.git(path, 'rev-parse', 'HEAD')
+    return head, head, m10.run_tests(path)
+
+
 CASES = {
     'wf50': m17.build_pending,
+    'wf50d': build_neutral,
     'wf50b': lambda kit, p: m10.build_pass(kit, p, 'delegate'),
     'wf50c': lambda kit, p: m10.build_pass(kit, p, 'clean'),
     'wf51': m17.build_pending,

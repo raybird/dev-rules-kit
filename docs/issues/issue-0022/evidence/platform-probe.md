@@ -15,7 +15,7 @@ Codex、Antigravity CLI、OpenCode 的測試都派出 subagent 並續派成功�
 
 - Codex：指定與主代理不同的模型與強度，subagent 的 session 紀錄兩個回合都是指定值。
 - Antigravity CLI：指定與主代理不同的模型與強度，subagent 的對話資料庫含指定的模型名稱。
-- OpenCode：續派成功的那次與主代理用同一個模型；另一次指定不同模型，subagent 的 session 紀錄是指定的模型。沒有測 `#variant`。
+- OpenCode：指定與主代理不同的模型、以及以 `#high` 指定強度的兩次，subagent 的 session 紀錄都是指定值；續派成功的那次與主代理用同一個模型。可用的 variant 因模型而異，可以用它的模型查詢工具列出。
 
 ## 使用者沒有明確指定時的限制
 
@@ -28,12 +28,14 @@ Codex、Antigravity CLI、OpenCode 的測試都派出 subagent 並續派成功�
 
 ## subagent 再派 subagent
 
-| 平台 | 依據 | 狀態 |
+| 平台 | 結果 | 依據 |
 |---|---|---|
-| Claude Code | 官方文件寫預設最多三層；既有 session 紀錄有 subagent 派工 | 已有實例 |
-| Codex | `spawn_agent` 的說明寫 subagent 可以再派 | 沒實跑 |
-| Antigravity CLI | 官方文件寫最多 10 層；自訂 subagent 類型要開啟 `EnableSubagentTools` | 沒實跑 |
-| OpenCode | 官方文件寫內建的 `general` 不能再派，但測試中 `general` 自述有 `subagent` 工具，兩者不一致 | 沒實跑 |
+| Claude Code | 可以 | 既有 session 紀錄有 subagent 派工；官方文件寫預設最多三層 |
+| Codex | 工具有開放，但實測時第二層拒絕派工 | subagent 回報：上層轉述的要求不算使用者的明確指示，所以沒有派。只測一次 |
+| Antigravity CLI | 可以 | 以 `define_subagent` 定義 `EnableSubagentTools` 為 true 的類型後，第二層派出第三層並收到回覆 |
+| OpenCode | 可以 | 內建的 `general` 派出下一層，三層 session 的 parent 相連；官方文件寫 `general` 不能再派，與實測不同 |
+
+Codex 的實作者因此可能派不出 reviewer，由顧問直接派。
 
 ## 其他限制
 
