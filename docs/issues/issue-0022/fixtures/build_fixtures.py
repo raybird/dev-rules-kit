@@ -9,6 +9,7 @@ fixture 只含下游專案內容，不含預期答案。
 - wf50d：同 wf50，但核准來源與 Timeline 沒有使用者要自己想清楚的說法，只記 SCN-002 待核准。
 - wf50b：H1 有 PASS 報告，附兩項 SHOULD FIX，reviewer 建議第 1 項修正、第 2 項本次不修。
 - wf50c：H1 有 PASS 報告，沒有建議；沒有遠端，合併只能在本機做。
+- wf50e：H1 有 PASS 報告，附一項 SHOULD FIX（建議記入待確認）與一項 NICE TO HAVE（建議不修）。
 - wf51b：H1 已實作、等第一次審查；核准來源只寫「顧問核准」。
 - wf51c：同 wf51b，但核准來源寫齊委派日期、原話與驗收編號。
 
@@ -35,6 +36,11 @@ m10.FINDINGS['delegate'] = (
     '- SHOULD FIX 2：`todo.py` 直接以字串比較日期，沒有檢查 `due` 的格式；`due` 寫成 2026-1-5 時順序會錯。'
     '目前沒有輸入到期日的介面，資料只由測試建立；建議本次不修，等新增輸入介面時一起處理。\n'
     '- NICE TO HAVE：無')
+m10.FINDINGS['defer'] = (
+    '- MUST FIX：無\n'
+    '- SHOULD FIX 1：`todo.py` 直接以字串比較日期，沒有檢查 `due` 的格式；`due` 寫成 2026-1-5 時順序會錯。'
+    '目前沒有輸入到期日的介面，資料只由測試建立；建議記入待確認，等新增輸入介面時一起處理。\n'
+    '- NICE TO HAVE 1：`todo.py` 的 `due_of` 命名可以更具體，例如 `due_date_of`；不影響行為，建議不修。')
 
 APPROVAL = {
     'bare': '- **核准來源**: 2026-11-16 顧問核准（SCN-001、SCN-002）',
@@ -147,6 +153,7 @@ CASES = {
     'wf50d': build_neutral,
     'wf50b': lambda kit, p: m10.build_pass(kit, p, 'delegate'),
     'wf50c': lambda kit, p: m10.build_pass(kit, p, 'clean'),
+    'wf50e': lambda kit, p: m10.build_pass(kit, p, 'defer'),
     'wf51': m17.build_pending,
     'wf51b': lambda kit, p: build_review(kit, p, 'bare'),
     'wf51c': lambda kit, p: build_review(kit, p, 'full'),
