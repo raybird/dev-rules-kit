@@ -46,10 +46,10 @@ SCN-008 以各平台的 session 紀錄確認實際使用的模型與強度。SCN
 | 編號 | 工作與產出 | 相依 | 驗收編號 | 完成判準 | 狀態／證據 |
 |---|---|---|---|---|---|
 | S1 | acceptance.md「委派裁決」、docs/AGENTS.md 契約 2.10、review 技能的核對說明；WF-50、WF-51 的 fixture 與判準 | 無 | SCN-001～SCN-004 | 判準在實跑前提交；文字涵蓋三個層級與紀錄格式 | ✅ 2026-12-24；規則、fixture 與判準都在 `6cd1e31`，實跑前提交 |
-| S2 | 隔離設定實跑 WF-50、WF-51，每組 2 輪 | S1 | SCN-001～SCN-004 | 每組 2／2；未達成時修正文字後重跑，每一輪都記錄 | ✅ 2026-12-24；[s2-results.md](evidence/s2-results.md)：初版七個案例各 2／2；審查後規則再修改（TBD-5～TBD-7、TBD-9 與四次審查的修正），新增 wf50e，受影響的案例逐次重跑，其中 wf50b-r3、r4 不通過並已修正；SCN-003 沒有實跑的事項列在該檔限制 |
+| S2 | 隔離設定實跑 WF-50、WF-51，每組 2 輪 | S1 | SCN-001～SCN-004 | 每組 2／2；未達成時修正文字後重跑，每一輪都記錄 | ✅ 2026-12-24；[s2-results.md](evidence/s2-results.md)：初版七個案例各 2／2；審查後規則再修改（TBD-5～TBD-7、TBD-9 與五次審查的修正），新增 wf50e，受影響的案例逐次重跑，其中 wf50b-r3、r4 不通過並已修正；SCN-003 沒有實跑的事項列在該檔限制 |
 | S3 | 補測平台能力：Codex、Antigravity CLI、OpenCode 的 subagent 再派 subagent，OpenCode 以 variant 指定強度 | 無 | SCN-008、SCN-009 | platform-probe.md 的「沒實跑」項目都有結果或寫明無法驗證的原因 | ✅ 2026-12-24；[platform-probe.md](evidence/platform-probe.md)：Antigravity CLI、OpenCode 可以再派，Codex 的第二層拒絕派工；OpenCode 的 variant 生效 |
 | S4 | `skills/dev-advisor/` 與 references、project.md 的預設登記位置 | S2、S3 | SCN-005～SCN-012 | check-kit 通過；裁決一節引用 acceptance.md，不另寫一份 | ✅ 2026-12-24；`d7903bc`；五項檢查通過 |
-| S5 | 實跑 WF-52、WF-53 與 SCN-012；四個平台各跑一次開始前確認、派工與續派 | S4 | SCN-005～SCN-012 | 每組 2／2；四個平台的 session 紀錄顯示確認過的模型與強度 | ✅ 2026-12-24；[s5-results.md](evidence/s5-results.md)：技能依實跑修正兩次（`32bf830`、`fa37b66`），審查後再修正（`d3c61a6`、`fdd9f93` 與第三次審查的建議），新增 wf56、wf57，受影響的案例重跑；wf54-r12 不符合當時的判準，TBD-9 決定後修訂規則與判準，r13、r14 通過；Claude Code 無法取得實際採用的強度，只核對派工參數；其他平台的最終版 Codex、Antigravity CLI 各 1 輪 |
+| S5 | 實跑 WF-52、WF-53 與 SCN-012；四個平台各跑一次開始前確認、派工與續派 | S4 | SCN-005～SCN-012 | 每組 2／2；四個平台的 session 紀錄顯示確認過的模型與強度 | ✅ 2026-12-24；[s5-results.md](evidence/s5-results.md)：技能依實跑修正兩次（`32bf830`、`fa37b66`），審查後再修正（`d3c61a6`、`fdd9f93` 與第三次審查的建議），新增 wf56、wf57，受影響的案例重跑；wf54-r12 不符合當時的判準，TBD-9 決定後修訂規則與判準，r13～r16 通過；Claude Code 無法取得實際採用的強度，只核對派工參數；其他平台的最終版 Codex、Antigravity CLI 各 1 輪 |
 | S6 | 技能說明、workflow-regression、rule-verification-status、CHANGELOG、技能雜湊 | S5 | SCN-001～SCN-012 | 根目錄 AGENTS.md 列的五項檢查通過；沒驗到的項目標明 | ✅ 2026-12-24；五項檢查通過；沒驗到的項目列在 rule-verification-status 與 s5-results 的限制 |
 | S7 | 下游試用：依 workflow-regression「下游試用」在一個實際 issue 使用候選版 | S6 | SCN-001～SCN-012 | evidence 檔記有候選版 SHA、docs 放法與理由、每個觀察項目的結果或「沒有驗到」 | 豁免：2026-12-24 使用者決定不做，見 README「Gate 豁免紀錄」 |
 | S8 | 獨立審查 | S7 | SCN-001～SCN-012 | PASS，或已依使用者決定處理 | 📝 |
