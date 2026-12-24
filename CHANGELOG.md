@@ -12,6 +12,31 @@
 
 ---
 
+## [未發布]
+
+新增 dev-advisor 技能與委派裁決規則（[issue #22](https://github.com/raybird/dev-rules-kit/issues/22)）。文件版本 2.20 → 2.21，流程契約 2.9 → 2.10。
+
+### 新增（`skills/dev-advisor/`）
+
+- 主 session 當顧問，用目前平台的 subagent 照 dev-cycle 推進一個或多個 issue，自己只派工、裁決與覆核。支援 Claude Code、Codex、Antigravity CLI、OpenCode，派工參數放在 `references/platforms.md`。
+- 開始前確認實作者與審查者的模型與推理強度：這次指定的優先，其次是 project.md 或使用者 agent 指引的登記，都沒有時才問。每組先試派一次，不能用時請使用者改選，不自行替換。
+- 沒有 subagent 工具的 session 回報不支援，改用 dev-cycle。
+
+### 變更（`docs/agents/acceptance.md`、`docs/AGENTS.md`、`skills/review/`）
+
+- acceptance.md 新增「委派裁決」：「有問題由你判斷」這類籠統委派涵蓋實作取捨與把審查建議選為修正；核准驗收條件要點名驗收條件；合併、部署、發版、豁免 gate、不修 MUST FIX 或 SHOULD FIX 等要點名該事項。代決都記委派日期與使用者原話。
+- review 步驟 3 查核由顧問核准的驗收條件：缺委派日期或原話、或委派沒有點名驗收條件時列 MUST FIX。
+
+### 變更（`docs/agents/project.md`、`scripts/init-project.py`）
+
+- project.md 範本註明 dev-advisor 各角色的預設模型與強度登記在本地 gate 一節；`init-project.py` 認得修改前的範本。
+
+### 下游更新
+
+- 更新技能與核心文件到流程契約 2.10。dev-advisor 需要 2.10；其他技能的最低契約不變。
+- 自己已有同名的 `dev-advisor` 技能時，安裝會先把整個技能備份到 `<平台設定目錄>/skill-backups/` 再覆蓋。
+- 進行中的 issue 若核准來源只寫「顧問核准」，更新到 2.10 後審查會列 MUST FIX：補上委派日期與使用者原話；原話沒有點名驗收條件時，請使用者確認一次。
+
 ## [5.6.0] - 2026-12-16
 
 審查依失敗後果分級。文件版本 2.19 → 2.20，流程契約 2.8 → 2.9。
