@@ -12,7 +12,7 @@
 
 ---
 
-## [未發布]
+## [5.7.0] - 2026-12-24
 
 新增 dev-advisor 技能與委派裁決規則（[issue #22](https://github.com/raybird/dev-rules-kit/issues/22)）。文件版本 2.20 → 2.21，流程契約 2.9 → 2.10。
 
@@ -40,8 +40,11 @@
 
 ### 驗證
 
-- 暫存專案實跑 WF-50～WF-57，四個平台都跑過開始前確認、派工與續派；實跑中修正技能兩次。結果與沒驗到的項目見 docs/rule-verification-status.md。
+- 以 Claude Code 在暫存專案實跑 WF-50～WF-57。Codex、OpenCode、Antigravity CLI 跑過開始前確認、派工與續派，但沒有用獨立審查後修正的版本重跑。
 - 沒有做下游試用（使用者決定）。
+- 結果與沒驗到的項目見 docs/rule-verification-status.md。
+
+---
 
 ## [5.6.0] - 2026-12-16
 
