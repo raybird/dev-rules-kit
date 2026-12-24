@@ -17,7 +17,7 @@
 
 ## 現況
 
-**現行 review**: review-34232ad.md
+**現行 review**: review-0346eab.md
 
 ## 文件清單
 - [implementation-plan.md](./implementation-plan.md)
@@ -172,7 +172,8 @@ Feature: 以顧問方式推進 issue
 | TBD-6 | 修正審查建議會帶來驗收條件沒寫的新行為時（例如格式錯誤改為拋出例外），籠統委派涵不涵蓋（review-c4793a5 的 S1） | 已解決：2026-12-24 使用者選建議答案，不涵蓋，帶回給使用者 | acceptance.md「委派裁決」、SCN-001 |
 | TBD-7 | TBD-5 的答案要不要寫進 SCN-001、SCN-003 並重新核准（review-c4793a5 的 S5） | 已解決：2026-12-24 使用者選建議答案，寫進 SCN-001、SCN-003 並重新核准；NICE TO HAVE 記入待確認也由籠統委派涵蓋 | SCN-001、SCN-003 |
 | TBD-8 | review-c3e5819 的 3 項 SHOULD FIX 與 5 項 NICE TO HAVE 怎麼處理 | 已解決：2026-12-24 使用者回覆「可以都照建議修正」，8 項都修正後做增量覆審 | acceptance.md「委派裁決」、dev-advisor 技能、計畫與結果紀錄 |
-| TBD-9 | 權限放行、環境阻塞這類要使用者處理的問題，要不要在待確認事項記一列（review-34232ad 的 M1） | 已解決：2026-12-24 使用者選建議答案，不記，比照等待合併；SCN-001 最後一句修訂並重新核准 | SCN-001、acceptance.md「委派裁決」；wf54-r12 的判定 |
+| TBD-9 | 權限放行、環境阻塞這類要使用者處理的問題，要不要在待確認事項記一列（review-34232ad 的 M1） | 已解決：2026-12-24 使用者選建議答案，不記，比照等待合併；SCN-001 最後一句修訂並重新核准。核准來源的「採用 A」是向使用者提問時的選項 A「不記，照常回報」（協調者已對照對話核對），與 review-34232ad M1 的 A、B 編號相反 | SCN-001、acceptance.md「委派裁決」；wf54-r12 的判定 |
+| TBD-10 | review-0346eab 的 S1（阻塞的界線）、S2（驗證次數）、N1（結果紀錄補正）要在本次修正，還是延後 | 待確認；建議本次修正，重跑 wf50c、wf54 後再做增量覆審 | acceptance.md「委派裁決」、rule-verification-status.md、s2-results.md、s5-results.md；修正會讓現行 PASS 失效 |
 
 ## Gate 豁免紀錄
 
@@ -194,6 +195,7 @@ Feature: 以顧問方式推進 issue
 | 2026-12-24 | review-c3e5819 判 PASS，附 3 項 SHOULD FIX、5 項 NICE TO HAVE，處理方式待使用者決定 |
 | 2026-12-24 | review-34232ad 判 RETURN：wf54-r12 不符合判準第 5 項卻記為通過；TBD-9 待使用者決定 |
 | 2026-12-24 | 使用者決定 TBD-9，修訂並重新核准 SCN-001；原基線 96aa9ab |
+| 2026-12-24 | review-0346eab 判 PASS，附 3 項 SHOULD FIX、1 項 NICE TO HAVE；S3 已在 TBD-9 補上說明，其餘見 TBD-10 |
 
 ---
 **建立日期**: 2026-12-24  
