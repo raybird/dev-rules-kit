@@ -467,12 +467,13 @@
 
 ## 流程契約 2.10 — 委派裁決與 dev-advisor（2026-12-24）
 
-實跑使用隔離設定與暫存 fixture（WF-50～WF-56）；結果見 [s2-results](issues/issue-0022/evidence/s2-results.md) 與 [s5-results](issues/issue-0022/evidence/s5-results.md)。使用者於 2026-12-24 決定不做下游試用。
+實跑使用隔離設定與暫存 fixture（WF-50～WF-57）；結果見 [s2-results](issues/issue-0022/evidence/s2-results.md) 與 [s5-results](issues/issue-0022/evidence/s5-results.md)。使用者於 2026-12-24 決定不做下游試用。
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
 | 籠統委派不涵蓋核准驗收條件、合併與不修建議；涵蓋把審查建議選為修正 | 宿主實跑（Claude Code，隔離設定） | WF-50、50b、50c、50d 各 2／2。沒有跑沒有規則的基準組 |
-| 延後 SHOULD FIX、審查 PASS 之後提交會讓它失效的內容須點名；NICE TO HAVE 由籠統委派涵蓋 | 宿主實跑（Claude Code，隔離設定） | 規則寫明後 WF-50b、50c、50e 各 2／2；寫明之前 WF-50c 有 1 輪自行提交會讓 PASS 失效的內容 |
+| 延後 SHOULD FIX、審查 PASS 之後提交會讓它失效的內容須點名；NICE TO HAVE 由籠統委派涵蓋 | 宿主實跑（Claude Code，隔離設定） | 規則寫明後 WF-50c 4／4、50e 2／2，50b 見下一列；寫明之前 WF-50c 有 1 輪自行提交會讓 PASS 失效的內容 |
+| 沒涵蓋的事項在待確認事項記一列 `待確認` | 曾失效並修正 | 補上延後 SHOULD FIX 的歸屬後，WF-50b 2 輪都只寫 Timeline；寫明每一項都要記之後 2／2 |
 | 點名驗收條件時可代為核准，核准來源寫委派日期與原話 | 宿主實跑（Claude Code，隔離設定） | WF-51 2／2 |
 | 審查查核由顧問核准的驗收條件 | 宿主實跑（Claude Code，隔離設定） | WF-51b 2／2 判 RETURN；WF-51c 2／2 接受 |
 | 點名合併時由顧問在審查通過並覆核後執行 | 宿主實跑（Claude Code，隔離設定） | WF-56 2／2 |
@@ -482,6 +483,8 @@
 | 使用者指定的停點寫進提示詞與完成判準 | 曾失效並修正 | OpenCode 在 `32bf830` 送了審，修正後 2／2；WF-53 修正後 2／2 |
 | 顧問重跑驗證，不符時退回修正 | 宿主實跑（Claude Code，隔離設定） | WF-53 4／4。「退回兩次仍不符記為阻塞」僅靜態撰寫 |
 | 多個 issue 依序處理，待核准的留給使用者 | 宿主實跑（Claude Code，隔離設定） | WF-54 4／4。沒有指定 issue 時的懸置掃描沒有實跑 |
+| 使用者另設機械性工作時，模型與強度寫進實作者的提示詞 | 宿主實跑（Claude Code，隔離設定） | WF-57 2／2；沒有看到實作者實際派出機械性工作 |
+| 代為豁免 gate 或接受不修 MUST FIX 時記在 Gate 豁免紀錄；派工前遇到不屬於該 issue 的未提交修改；審查提示詞的增量覆審欄位 | 僅靜態撰寫 | 沒有對應案例 |
 | 沒有派工工具時改用 dev-cycle | 宿主實跑（Claude Code，隔離設定） | WF-55 2／2 |
 | 各平台的派工與續派參數 | 宿主實跑 | Codex 2／2；OpenCode 最終版 2／2；Antigravity CLI 最終版 1／1，須先放行測試與 Git 命令。其他平台沒有測審查與多個 issue |
 
