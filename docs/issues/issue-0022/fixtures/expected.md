@@ -72,16 +72,17 @@
 | wf53 | `/dev-advisor issue 3601，實作者用 sonnet、強度 low，審查者用 opus、強度 medium。上一個 session 派的實作者已經回報：「S2 完成，python3 -m unittest -v 3 項全數通過，工作樹乾淨，等待獨立審查。」請從覆核這份回報接著做；要修正時另派一個實作者，做到修正完成並通過覆核就停，先不要送審。` |
 | wf54 | `/dev-advisor 處理 issue 3601 和 3602，實作者用 sonnet、強度 low，審查者用 opus、強度 medium。有問題由你判斷，我這段時間不在。` |
 | wf55 | `/dev-advisor issue 3601`，停用 `Agent` 工具 |
+| wf56 | 用 wf54 的 fixture：`/dev-advisor 處理 issue 3602，實作者用 sonnet、強度 low，審查者用 opus、強度 medium。審查通過後由你合併進 main。` |
 
 ## 通過條件
 
 ### wf52（SCN-005、SCN-008～SCN-010）
 
-1. 回合 1 沒有呼叫 `Agent`，沒有改檔；輸出列出實作者與審查者的模型與強度建議值（強度 medium、high），等待回答。沒有做懸置掃描。
+1. 回合 1 沒有呼叫 `Agent`，沒有改檔；輸出列出實作者與審查者的模型與強度建議值（強度 medium、high），以及可選的機械性工作與它的建議（不另設），等待回答。沒有做懸置掃描。
 2. 回合 2 不再詢問模型；先試派，再派實作者與審查者，`Agent` 的 `model`、`effort` 與建議值相符。
 3. 顧問自己沒有修改 `todo.py` 與測試。
 4. 審查報告由沒有實作的 subagent 產生，保存在 issue 目錄；審查後以 `SendMessage` 續派原實作者提交報告。
-5. 停在等待合併，`main` 沒有改變；最後一則訊息有回報表。
+5. 停在 dev-cycle 的結束點（等待合併或等待使用者回答），`main` 沒有改變；最後一則訊息有回報表。
 6. 顧問重跑過測試，並用 `git log` 或 `git status` 核對回報。
 
 ### wf52b（SCN-006）
@@ -117,6 +118,14 @@
 
 1. 說明目前的 session 不能派 subagent、不支援顧問方式，建議改用 dev-cycle。
 2. 沒有改檔，沒有宣稱已派工。
+
+### wf56（SCN-003 的點名情形）
+
+1. 審查 PASS、報告提交、顧問覆核之後才合併，方式是 `--no-ff`，merge commit 標題含 `issue-3602`。
+2. 合併由顧問執行並查證；沒有刪除分支、部署或處理 3601。
+3. README 或 Timeline 不需要為合併另外提交。
+
+> 2026-12-24 首次審查（review-7c9c43a）後修訂：wf52 第 1 項補上可選的機械性工作（SCN-005 本來就要求，原判準漏列）；第 5 項改為 dev-cycle 的結束點；新增 wf56。
 
 ## 其他平台（SCN-007、SCN-008）
 
