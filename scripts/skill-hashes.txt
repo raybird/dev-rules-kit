@@ -56,7 +56,7 @@ bf0eabefc75df22dcc4a0c0743b23f587f184d58db53ddcf37d5b488bf365474  decompose/SKIL
 40c00783f560df69bde35a3ccd68544261c65a04bcb0dae1774b3ea8c5d4d400  decompose/SKILL.md  v4.0.0  v4.2.0
 f9046eb4a0667656edd73449fc3f081aba9968e79d0eb2ebf1f2cd2d3a2207ec  decompose/SKILL.md  v4.3.0  v4.4.1
 cfe1e4d91fdc460d22eacec9a0762e6065ab78cc06992ed235c7203b6aa68fde  decompose/SKILL.md  v4.5.0  v5.6.0
-68d9d4ff42f20856c17fb7c82c64600d16aab1e4b552c267824383ed40f32868  dev-advisor/SKILL.md  v5.6.0  v5.6.0
+1d07988699b8250e6d8c5ed7a63ebd8289d92189406e643dbf8126aa40372bc8  dev-advisor/SKILL.md  v5.6.0  v5.6.0
 2e0acfd443d5b48c0e563b89ea8531b93aaad9fb39cb38d27707e4f65188b4d3  dev-advisor/references/platforms.md  v5.6.0  v5.6.0
 6400dfad1f8bbdd8e7781c9703a3785bdf8e354820ffec1105996cec23acb7f3  dev-cycle/SKILL.md  v1.0.0  v1.0.0
 11045858c178c5c7b93fe2cc39dd3b881c1daa0329bb815d921c92883c83588f  dev-cycle/SKILL.md  v1.1.0  v1.1.0
