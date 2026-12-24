@@ -17,7 +17,7 @@
 
 ## 現況
 
-**現行 review**: review-7c9c43a.md
+**現行 review**: review-c4793a5.md
 
 ## 文件清單
 - [implementation-plan.md](./implementation-plan.md)
@@ -165,6 +165,8 @@ Feature: 以顧問方式推進 issue
 | TBD-3 | 沒有登記預設時的建議值 | 已解決：2026-12-24 使用者選建議答案，實作者與審查者用顧問目前 session 的模型，強度分別為 medium 與 high；機械性工作預設不另設角色；kit 不寫死模型名稱 | SCN-005、SCN-006 |
 | TBD-4 | 整份驗收條件（含 SCN-003 的點名事項清單）的核准 | 已解決：2026-12-24 使用者核准 SCN-001～SCN-012 | SCN-001～SCN-012 |
 | TBD-5 | 籠統委派涵不涵蓋三件事：把 SHOULD FIX 記入待確認、不修 NICE TO HAVE、PASS 之後提交會讓它失效的內容（review-7c9c43a 的 S3） | 已解決：2026-12-24 使用者對三項建議答案回覆「這建議」：SHOULD FIX 記入待確認須點名；不修 NICE TO HAVE 由籠統委派涵蓋；PASS 之後提交會讓它失效的內容由使用者決定，修正審查建議除外 | acceptance.md「委派裁決」表格 |
+| TBD-6 | 修正審查建議會帶來驗收條件沒寫的新行為時（例如格式錯誤改為拋出例外），籠統委派涵不涵蓋（review-c4793a5 的 S1） | 待確認；建議不涵蓋，帶回給使用者 | acceptance.md「委派裁決」、SCN-001 |
+| TBD-7 | TBD-5 的答案要不要寫進 SCN-001、SCN-003 並重新核准（review-c4793a5 的 S5） | 待確認；建議寫進並重新核准 | SCN-001、SCN-003 |
 
 ## Gate 豁免紀錄
 
@@ -181,6 +183,7 @@ Feature: 以顧問方式推進 issue
 | 2026-12-24 | S1～S6 完成；使用者決定不做下游試用，進入獨立審查 |
 | 2026-12-24 | review-7c9c43a 判 RETURN：開始前的確認漏列可選的機械性工作（SCN-005）；MUST FIX 與 SHOULD FIX、NICE TO HAVE 一併修正，S3 待使用者決定 |
 | 2026-12-24 | 使用者決定 TBD-5，「委派裁決」表格補上三項；驗收條件不變 |
+| 2026-12-24 | review-c4793a5 判 RETURN：帶回給使用者的 SHOULD FIX 沒有記成待確認；TBD-6、TBD-7 待使用者決定 |
 
 ---
 **建立日期**: 2026-12-24  
