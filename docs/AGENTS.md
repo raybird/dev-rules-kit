@@ -9,7 +9,7 @@
 | 需要做的事 | 必讀材料 |
 |---|---|
 | 決定文件數量、任務來源、驗證順序 | 本檔「文件動態分級規範」 |
-| 澄清、核准、修訂驗收條件 | [agents/acceptance.md](agents/acceptance.md) |
+| 澄清、核准、修訂驗收條件，或使用者委派 agent 代為裁決 | [agents/acceptance.md](agents/acceptance.md) |
 | 執行、查核測試或觀測證據 | [agents/verification.md](agents/verification.md) |
 | 建立 PR、review、判定審查是否仍有效 | [agents/review-evidence.md](agents/review-evidence.md) |
 | 決定文件內容、建立或更新 README | [文件類型](agents/document-types.md)、[README 範本](agents/readme-templates.md) |
@@ -206,8 +206,8 @@ issue 中實際出事或差點出事、其他 issue 可能重踩的坑，依 [do
 
 ---
 
-**文件版本**: 2.20
-**流程契約**: 2.9
-**最後更新**: 2026-12-16
+**文件版本**: 2.21
+**流程契約**: 2.10
+**最後更新**: 2026-12-24
 
 各版異動見 kit 的 [CHANGELOG](https://github.com/raybird/dev-rules-kit/blob/main/CHANGELOG.md)。

@@ -48,6 +48,18 @@ dev-cycle 自動選下一個已核准、相依滿足的 Task；分批核准或�
 
 完成任務時，證據保存在原任務或 artifact，對話只回報結果與位置。不同測試層級保留各自紅綠燈；同層重複保障可合併，不受 Small／Medium／Large 限制。純重構比較前後同組測試，文件用適用的靜態或人工驗證。
 
+## 用顧問方式推進
+
+```text
+/dev-advisor 101
+/dev-advisor 101，實作者用 sonnet、強度 medium，審查者用 opus、強度 high
+處理 101 和 102，用 dev-advisor，有問題由你判斷
+```
+
+主 session 當顧問，實作與審查交給 subagent。開始前先確認各角色的模型與強度：這次指定的優先，其次是 project.md 或你自己的 agent 指引登記的預設，都沒有時才問，回「照建議」即可。每組模型先試派一次，不能用時回報錯誤請你改選，不自行換模型。另外可以指定機械性工作用較省的模型，預設不另設。沒有 subagent 工具的平台改用 dev-cycle。
+
+顧問能代為決定的事由你的話決定（流程契約 2.10 起）：「有問題由你判斷」涵蓋實作取捨、把審查建議選為修正，以及 NICE TO HAVE 要不要修；修正會多出驗收條件沒寫的新行為時仍會先問你；核准驗收條件要說「驗收條件也由你核准」；合併、部署、發版、豁免 gate、不修 MUST FIX、不修或延後 SHOULD FIX、審查通過後提交會讓審查失效的內容等，要點名那件事；點名合併時，顧問在審查通過並覆核後執行。代決都記下委派日期與你的原話，見 [委派裁決](agents/acceptance.md#委派裁決)。
+
 ## 查詢與等待
 
 ```text
@@ -86,6 +98,7 @@ PR 的 Proof of Test 採逐驗收編號表格，連到固定版本規格與命�
 | create-pr | 撰寫 Proof 表；已要求建立／更新 PR 時直接操作平台 |
 | review | 對固定範圍獨立審查並保存 artifact；需使用者決策的發現標 `需決策`；無能力時如實回報 |
 | dev-cycle | 查詢唯讀；推進自動派送已授權工作，遇等待或阻塞結束本次調用 |
+| dev-advisor | 確認模型與推理強度後，用目前平台的 subagent 照 dev-cycle 推進一個或多個 issue；主 session 只派工、裁決與覆核 |
 | git-squash | 使用與 create-commit 相同的專案格式，提供符合專案策略的合併命令 |
 | project-worktrees | 依專案慣例建立或移除 worktree；審查用以 detached 檢出並回報 BASE／HEAD |
 | writing-rules | 修改 agent 規範前使用；檢查觸發、位置、完成判準與實跑效果 |

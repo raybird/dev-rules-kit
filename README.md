@@ -54,6 +54,7 @@ python3 ~/Tools/dev-rules-kit/scripts/init-project.py /path/to/project  # 初始
 |---|---|
 | 開一個新需求 | `/new-issue issue:101 主題:修正空字串驗證 內容:空字串應顯示必填錯誤` |
 | 讓它自動往下做 | `/dev-cycle 101` 或「繼續處理 issue 101」 |
+| 交給 subagent 做，自己只看裁決與結果 | `/dev-advisor 101`；開始前會先確認各角色的模型與推理強度 |
 | 只查進度（不會動任何檔案） | 「issue 101 到哪了」 |
 | 審查目前的變更 | `/review` |
 | 回答 agent 的提問 | 「照建議」；想一題一題回答時直接說 |

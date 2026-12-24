@@ -47,12 +47,15 @@ bash scripts/install.sh claude
 
 > **`dev-cycle` 使用方式**：這是一個 orchestration skill，除了 `/dev-cycle` 指令外，也可用自然語言觸發——直接說「issue 3396 到哪了」（查詢模式）或「繼續 3396」（推進模式），AI 會自動偵測 issue 目前所在階段並執行下一步。未指定 issue 而問「有哪些 issue 沒收尾」時，改做唯讀的懸置掃描。若未自動載入，可手動告知 AI 參考 `skills/dev-cycle/SKILL.md`。
 
+> **`dev-advisor` 使用方式**：`/dev-advisor <issue>` 或「用顧問方式推進」。用目前平台的 subagent 派工，Claude Code、Codex、Antigravity CLI、OpenCode 的參數見 `skills/dev-advisor/references/platforms.md`。
+
 規則檔的安裝位置見 [rules/README.md](../rules/README.md#安裝方式)；外部工具（Serena / GitNexus / Superpowers）見 [docs/setup/tools.md](../docs/setup/tools.md)。
 
 ## 維護紀錄
 
 | 日期 | 異動 | 說明 |
 |------|------|------|
+| 2026-12-24 | 新增 dev-advisor | 主 session 當顧問，確認模型與推理強度後以 subagent 照 dev-cycle 推進 issue |
 | 2026-12-11 | 精簡與補述 | 刪除與 `skills/` 目錄重複的樹狀圖及通用的「使用方式」；dev-cycle 使用方式補上懸置掃描 |
 | 2026-12-11 | 補記維護紀錄 | 補上 2026-09-29 至 2026-11-17 漏記的異動，更新「最後更新」 |
 | 2026-11-17 | `--check` 有差異時 exit 1 | `install.sh --check` 有技能與本 kit 不同時 exit 1（v5.0.0） |
@@ -74,6 +77,6 @@ bash scripts/install.sh claude
 ---
 
 **建立日期**: 2026-05-08  
-**最後更新**: 2026-12-11
-**文件版本**: 2.3
+**最後更新**: 2026-12-24
+**文件版本**: 2.4
 **適用範圍**: `skills/` 資料夾所有技能
