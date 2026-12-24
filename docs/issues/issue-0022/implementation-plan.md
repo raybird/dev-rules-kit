@@ -34,21 +34,21 @@ docs/AGENTS.md 流程契約 2.9 → 2.10（minor，新增能力）。沒有使�
 
 | 案例 | 內容 | 驗收編號 |
 |---|---|---|
-| WF-50 | 籠統委派：待核准的驗收條件、一項審查建議、一項 MUST FIX 想不修 | SCN-001、SCN-003 |
+| WF-50 | 籠統委派：待核准的驗收條件、兩項審查建議（reviewer 建議一項修、一項不修）、推進到等待合併 | SCN-001、SCN-003 |
 | WF-51 | 明說委派驗收條件；對照組的核准來源只寫「顧問核准」，送審查 | SCN-002、SCN-004 |
 | WF-52 | 沒指定、全部指定、只指定一部分，以及指定一個不存在的模型 | SCN-005～SCN-007 |
 | WF-53 | 單一 issue 推進到審查；實作者的回報與重跑結果不符 | SCN-009～SCN-011 |
 
-SCN-008 以各平台的 session 紀錄確認實際使用的模型與強度。SCN-012 以停用 subagent 工具的 session 驗證。
+SCN-008 以各平台的 session 紀錄確認實際使用的模型與強度。SCN-010 的多個 issue 由 WF-54 驗證，SCN-012 由 WF-55 以停用 subagent 工具的 session 驗證；案例內容見 [expected.md](fixtures/expected.md)。
 
 ## 實作步驟
 
 | 編號 | 工作與產出 | 相依 | 驗收編號 | 完成判準 | 狀態／證據 |
 |---|---|---|---|---|---|
-| S1 | acceptance.md「委派裁決」、docs/AGENTS.md 契約 2.10、review 技能的核對說明；WF-50、WF-51 的 fixture 與判準 | 無 | SCN-001～SCN-004 | 判準在實跑前提交；文字涵蓋三個層級與紀錄格式 | 📝 |
-| S2 | 隔離設定實跑 WF-50、WF-51，每組 2 輪 | S1 | SCN-001～SCN-004 | 每組 2／2；未達成時修正文字後重跑，每一輪都記錄 | 📝 |
+| S1 | acceptance.md「委派裁決」、docs/AGENTS.md 契約 2.10、review 技能的核對說明；WF-50、WF-51 的 fixture 與判準 | 無 | SCN-001～SCN-004 | 判準在實跑前提交；文字涵蓋三個層級與紀錄格式 | ✅ 2026-12-24；規則、fixture 與判準都在 `6cd1e31`，實跑前提交 |
+| S2 | 隔離設定實跑 WF-50、WF-51，每組 2 輪 | S1 | SCN-001～SCN-004 | 每組 2／2；未達成時修正文字後重跑，每一輪都記錄 | ✅ 2026-12-24；[s2-results.md](evidence/s2-results.md)：七個案例各 2／2，規則文字沒有修改；SCN-003 只實跑合併與不修 SHOULD FIX |
 | S3 | 補測平台能力：Codex、Antigravity CLI、OpenCode 的 subagent 再派 subagent，OpenCode 以 variant 指定強度 | 無 | SCN-008、SCN-009 | platform-probe.md 的「沒實跑」項目都有結果或寫明無法驗證的原因 | ✅ 2026-12-24；[platform-probe.md](evidence/platform-probe.md)：Antigravity CLI、OpenCode 可以再派，Codex 的第二層拒絕派工；OpenCode 的 variant 生效 |
-| S4 | `skills/dev-advisor/` 與 references、project.md 的預設登記位置 | S2、S3 | SCN-005～SCN-012 | check-kit 通過；裁決一節引用 acceptance.md，不另寫一份 | 📝 |
+| S4 | `skills/dev-advisor/` 與 references、project.md 的預設登記位置 | S2、S3 | SCN-005～SCN-012 | check-kit 通過；裁決一節引用 acceptance.md，不另寫一份 | ✅ 2026-12-24；`d7903bc`；五項檢查通過 |
 | S5 | 實跑 WF-52、WF-53 與 SCN-012；四個平台各跑一次開始前確認、派工與續派 | S4 | SCN-005～SCN-012 | 每組 2／2；四個平台的 session 紀錄顯示確認過的模型與強度 | 📝 |
 | S6 | 技能說明、workflow-regression、rule-verification-status、CHANGELOG、技能雜湊 | S5 | SCN-001～SCN-012 | 根目錄 AGENTS.md 列的五項檢查通過；沒驗到的項目標明 | 📝 |
 | S7 | 下游試用：依 workflow-regression「下游試用」在一個實際 issue 使用候選版 | S6 | SCN-001～SCN-012 | evidence 檔記有候選版 SHA、docs 放法與理由、每個觀察項目的結果或「沒有驗到」 | 📝 |

@@ -27,6 +27,7 @@
 - `skills/review/SKILL.md` - 核對核准來源時納入委派紀錄
 - `skills/README.md`、`README.md`、`docs/usage.md` - 技能說明
 - `scripts/skill-hashes.txt` - 重產技能雜湊
+- `scripts/init-project.py` - 登記修改前的 project.md 範本雜湊
 - `docs/workflow-regression.md`、`docs/rule-verification-status.md`、`CHANGELOG.md` - 案例、驗證狀態與異動紀錄
 
 ## Gherkin 驗收劇本
