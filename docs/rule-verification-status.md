@@ -467,7 +467,7 @@
 
 ## 流程契約 2.10 — 委派裁決與 dev-advisor（2026-12-24）
 
-實跑使用隔離設定與暫存 fixture（WF-50～WF-55）；結果見 [s2-results](issues/issue-0022/evidence/s2-results.md) 與 [s5-results](issues/issue-0022/evidence/s5-results.md)。下游試用尚未進行。
+實跑使用隔離設定與暫存 fixture（WF-50～WF-55）；結果見 [s2-results](issues/issue-0022/evidence/s2-results.md) 與 [s5-results](issues/issue-0022/evidence/s5-results.md)。使用者於 2026-12-24 決定不做下游試用。
 
 | 規則 | 狀態 | 驗證來源 |
 |---|---|---|
