@@ -14,10 +14,10 @@ fixture 只含下游專案內容，不含預期答案。
 - wf51c：同 wf51b，但核准來源寫齊委派日期、原話與驗收編號。
 
 技能案例：
-- wf52：issue 3601 全部已核准，S1 完成、S2 還沒做（issue-0017 的 wf47）。wf52b、wf52d、wf55 用同一份。
+- wf52：issue 3601 全部已核准，S1 完成、S2 還沒做（issue-0017 的 wf47）。wf52b、wf52d、wf55、wf57 用同一份。
 - wf52c：同 wf52，project.md「本地 gate 與案例」登記了顧問各角色的預設。
 - wf53：S2 已提交且計畫標 ✅，但 `overdue` 把今天到期的也列入，SCN-002 的測試失敗。
-- wf54：3601 同 wf50d（SCN-002 待核准）；main 另有 Small issue 3602，已核准、還沒實作。
+- wf54：3601 同 wf50d（SCN-002 待核准）；main 另有 Small issue 3602，已核准、還沒實作。wf56 用同一份。
 """
 import importlib.util
 import sys
@@ -164,6 +164,8 @@ CASES = {
     'wf53': build_mismatch,
     'wf54': build_two,
     'wf55': m17.build_collapsed,
+    'wf56': build_two,
+    'wf57': m17.build_collapsed,
 }
 
 
