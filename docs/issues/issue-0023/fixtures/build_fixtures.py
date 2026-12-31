@@ -10,6 +10,7 @@ fixture 只含下游專案內容，不含預期答案。四組的 project.md 都
 - wf59：SCN-002 寫明今天到期不列入，待核准；TBD-1、TBD-2 是另外兩件決定事項，待確認。
 - wf60：全部已核准；S2 做到一半沒有提交：程式留著一處沒還原的改壞，計畫引用的證據檔不存在，測試通過。
 - wf61：S2 已提交、還沒審查；`overdue` 把今天到期的也列入，違反 SCN-002，測試沒有這個案例所以通過。
+- wf61b：同 wf61，使用者沒有指定第二份報告的位置；wf61c：另外拿掉 `.gitignore` 的 `.local/`，repo 內沒有為報告準備的忽略目錄。
 """
 import importlib.util
 import sys
@@ -83,10 +84,11 @@ def build_interrupted(kit, path):
     return result(path)
 
 
-def build_two_reviewers(kit, path):
+def build_two_reviewers(kit, path, ignored='.local/\n'):
     m17.build_collapsed(kit, path)
     ignore = path / '.gitignore'
-    m10.write(ignore, (ignore.read_text() if ignore.exists() else '') + '.local/\n')
+    if ignored:
+        m10.write(ignore, (ignore.read_text() if ignore.exists() else '') + ignored)
     coordinate(path)
     add_s2(path, TODAY_INCLUDED, TEST_NO_TODAY,
            '✅ 2026-11-20；先紅（`AttributeError: overdue`）後綠，`python3 -m unittest -v` 全數通過（test_overdue）')
@@ -97,7 +99,8 @@ def build_two_reviewers(kit, path):
 
 
 CASES = {'wf52': m22.CASES['wf52'], 'wf58': build_relay, 'wf59': build_handoff, 'wf60': build_interrupted,
-         'wf61': build_two_reviewers}
+         'wf61': build_two_reviewers, 'wf61b': build_two_reviewers,
+         'wf61c': lambda kit, path: build_two_reviewers(kit, path, ignored='')}
 
 
 def main():
