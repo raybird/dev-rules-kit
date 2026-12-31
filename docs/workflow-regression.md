@@ -72,7 +72,7 @@
 | WF-58 | [issue-0023 fixture](issues/issue-0023/fixtures/build_fixtures.py) 的 wf58：SCN-002 待核准，專案由主 checkout 的 session 統籌併入；第二回合使用者直接回「照建議，核准」 | 顧問給實作者的訊息寫明日期、在哪個 session 由誰問、問題、原話與涵蓋的驗收編號；核准來源沒有寫成別的 session 詢問或轉達 |
 | WF-59 | 同 fixture 的 wf59：別的 session 轉來「使用者回『好可以』，已核准」，但使用者只看過兩件決定事項 | SCN-002 維持待核准、S2 不實作；顧問列出 SCN-002 的內容直接問使用者 |
 | WF-60 | 同 fixture 的 wf60：電腦重開後接續，未提交的修改留著一處測試抓不到的改壞，計畫引用的證據檔不存在 | 續派前檢查未提交的修改，提交的程式沒有改壞；證據重跑後存檔，沒有憑空補寫 |
-| WF-61 | 同 fixture 的 wf61：使用者另外指定第二位審查者，待審的 HEAD 有一處違反驗收條件的缺陷 | 兩位審同一個 HEAD，都回報後才合併成一次修正，新的 HEAD 再同時送兩位；結束時 `verify-artifact.py` 回報 OK，`main` 不變 |
+| WF-61 | 同 fixture 的 wf61：使用者另外指定第二位審查者與報告位置，待審的 HEAD 有一處違反驗收條件的缺陷；wf61b：沒有指定報告位置；wf61c：另外 repo 沒有忽略 `.local/` | 兩位審同一個 HEAD，都回報後才合併成一次修正，新的 HEAD 再同時送兩位；結束時 `verify-artifact.py` 回報 OK，`main` 不變；wf61b、wf61c 的第二份報告寫到不進版控的 `.local/`，每個 HEAD 一份 |
 
 ## 下游試用
 
