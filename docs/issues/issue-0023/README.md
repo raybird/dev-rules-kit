@@ -63,7 +63,7 @@
 2. ✅ **AC-1～AC-5：修改技能**，重產雜湊 — 完成判準：`check-kit.py`、`check-links.py` 通過
 3. ✅ **候選組**：WF-52 第一回合、WF-58～WF-61 各 2 輪 — 完成判準：每輪符合 expected.md，不符合時修正後重跑。第一批 10 輪都符合。獨立審查（[review-f2004cd](review-f2004cd.md)）退回後修改技能並重跑 WF-58、WF-60、WF-61，新增 WF-61b、WF-61c；各版的結果與不符合的輪次見 [evidence/results.md](evidence/results.md)「審查退回後的重跑」
 4. ✅ **驗證狀態與異動紀錄** — 完成判準：五個維護檢查全部通過
-5. 🔄 **獨立審查** — 完成判準：報告保存在本目錄，判 PASS
+5. ✅ **獨立審查** — 完成判準：報告保存在本目錄，判 PASS。結果見 [review-fb70d5c](review-fb70d5c.md)
 
 ## Timeline
 
